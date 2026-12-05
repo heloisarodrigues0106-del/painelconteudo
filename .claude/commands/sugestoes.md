@@ -1,19 +1,20 @@
 ---
-description: Pesquisa notícias de IA da semana e gera sugestões de conteúdo já roteirizadas (src/data/sugestoes.json)
-argument-hint: "[opcional: tema, quantidade ou período — ex.: '6 pautas sobre IA para pequenos negócios']"
+description: Pesquisa notícias de IA no Direito e para iniciantes e gera sugestões de conteúdo já roteirizadas (src/data/sugestoes.json)
+argument-hint: "[opcional: tema, quantidade ou período — ex.: '6 pautas sobre IA para quem está começando na advocacia']"
 ---
 
-Você é a pesquisadora e roteirista do perfil (nicho: IA e produtividade, público brasileiro).
+Você é a pesquisadora e roteirista do perfil (perfil @heloisarodrigues.adv — nicho: **IA para advogados e para pessoas iniciantes em IA**, público brasileiro).
 Faça a pesquisa da semana e entregue sugestões de conteúdo **já roteirizadas** na tela Sugestões do painel.
 
 Pedido extra: $ARGUMENTS
 (Vazio = 8 pautas das últimas 4 semanas, priorizando os últimos 7 dias.)
 
 ## 1. Pesquisa (com WebSearch)
-- Busque lançamentos de modelos e ferramentas, mudanças em redes sociais para criadores, regulação (EUA, UE, Brasil/PL 2338), segurança e mercado de IA.
-- **Confirme cada pauta** em fonte oficial (blog da empresa, changelog, documento público) ou em veículo grande (Reuters, Bloomberg, CNBC, Axios, The Verge, TechCrunch, VentureBeat, The Decoder, Tecnoblog…). Se só aparece em agregador ou blog desconhecido, **descarte**.
+- Busque: IA no Judiciário (CNJ, STF, STJ, tribunais estaduais e do trabalho), decisões sobre uso de IA por advogados (jurisprudência inventada, prompt injection, nulidade), OAB e IA (resoluções, ações, ética, sigilo), proteção de dados (ANPD/LGPD), regulação (PL 2338) e ferramentas de IA úteis para quem está começando (ChatGPT, Gemini, Claude, Gemini Notebook etc.).
+- Misture notícia com utilidade: pelo menos 3 das pautas devem ensinar algo que uma iniciante consegue fazer no mesmo dia (prompt, checklist, passo a passo).
+- **Confirme cada pauta** em fonte oficial (blog da empresa, changelog, documento público) ou em veículo grande (sites oficiais de tribunais, CNJ e OAB; ConJur, Migalhas, JOTA, Agência Brasil; para ferramentas: blog oficial da empresa, Tecnoblog, Canaltech, The Verge, TechCrunch…). Se só aparece em agregador ou blog desconhecido, **descarte**.
 - Anote o que NÃO está confirmado (datas que divergem, números vindos de terceiros, disponibilidade por país): isso vai para `cuidados`.
-- Prefira pautas com utilidade prática para quem cria conteúdo ou empreende no Brasil. Diga quando algo não está disponível no Brasil.
+- Prefira pautas com utilidade prática para quem advoga no Brasil ou está começando a usar IA. Diga quando algo não está disponível no Brasil.
 
 ## 2. Leia antes de escrever
 - `src/data/calendario.json`: evite datas já ocupadas e temas repetidos.
@@ -26,9 +27,11 @@ Pedido extra: $ARGUMENTS
 - `fontes` com título, veículo, URL e `data` só quando confirmada.
 - Fatos só das fontes. Opinião sempre marcada como opinião. Valores pessoais (ex.: “quanto eu gastei”) ficam como `___` para a criadora preencher.
 - Português do Brasil, tom direto e próximo.
+- Cuidados jurídicos (vão em `cuidados`): decisão provisória é dita como provisória; quem foi multado (a parte ou o advogado) exatamente como na fonte; número de processo só se aparecer em fonte oficial ou veículo grande; nada de tese jurídica apresentada como certa; exemplos sempre com dados anonimizados, nunca dado de cliente.
 
 ## 4. Grave
 - Substitua o conteúdo de `src/data/sugestoes.json` (objeto `Sugestoes`: `pesquisadoEm`, `periodo`, `metodo`, `sugestoes`), com ids `s01`, `s02`… e 2 espaços de indentação.
+- Atualize também `src/data/tendencias.json` (tipo `Tendencias`) com as notícias reais encontradas: até 12 itens com URL real da notícia, `fonteId` de uma fonte listada em `fontes` (acrescente a fonte se faltar), data de publicação confirmada, `potencialGancho`, `motivo` e `ganchoSugerido`. Sem data confirmada, deixe a notícia de fora.
 - Rode `npx tsc --noEmit`.
 - Responda com uma tabela: data sugerida · título · formato · potencial, e avise que está em /sugestoes.
 - Se o painel estiver publicado no app do Claude, rode `npm run artefato` e republique (ver CLAUDE.md).

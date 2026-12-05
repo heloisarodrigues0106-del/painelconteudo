@@ -18,7 +18,7 @@ export const TONS: Record<Tom, string> = {
 
 const CTAS: Record<Tom, string[]> = {
   direto: ["Salva pra usar depois.", "Manda pra quem precisa ver isso."],
-  divertido: ["Marca aquela amiga que ainda faz tudo na mão 😅", "Comenta 🔥 se você vai testar hoje."],
+  divertido: ["Marca aquele colega que ainda faz tudo na mão 😅", "Comenta 🔥 se você vai testar hoje."],
   educativo: ["Salva este post e volta nele quando for aplicar.", "Ficou alguma dúvida? Me pergunta nos comentários."],
 };
 
@@ -32,14 +32,17 @@ const HASHTAGS: [RegExp, string][] = [
   [/\b(ia|intelig[eê]ncia artificial|chatgpt|modelo|agente)/i, "#inteligenciaartificial"],
   [/prompt/i, "#prompts"],
   [/automa/i, "#automação"],
-  [/edi[cç]/i, "#edicaodevideo"],
-  [/(neg[oó]cio|cliente|empreend|vend)/i, "#empreendedorismo"],
+  [/(jurisprud|julgado|stj|stf|tribunal|senten[cç]a)/i, "#direito"],
+  [/(contrato|cl[aá]usula)/i, "#contratos"],
+  [/\b(oab|exame da ordem)/i, "#oab"],
+  [/(lgpd|dados pessoais|sigilo|privacidade)/i, "#lgpd"],
+  [/(iniciante|come[cç]ando|primeiro prompt)/i, "#iniciantes"],
   [/(produtiv|tempo|rotina|horas)/i, "#produtividade"],
   [/(ferramenta|app|site)/i, "#ferramentasdeia"],
   [/(golpe|seguran)/i, "#segurançadigital"],
 ];
 
-const HASHTAGS_BASE = ["#criadoradeconteudo", "#ia", "#dicas"];
+const HASHTAGS_BASE = ["#iaparaadvogados", "#advocacia", "#ia"];
 
 export function sugerirHashtags(texto: string) {
   const achadas = HASHTAGS.filter(([re]) => re.test(texto)).map(([, h]) => h);

@@ -1,33 +1,46 @@
 [
   {
     "id": "p01",
-    "titulo": "Para de pedir pra IA \"melhorar o texto\"",
-    "legenda": "Para de pedir pra IA \"melhorar o texto\". Faz isso aqui no lugar 👇\n\nDê contexto, exemplo e critério — e a resposta muda de nível.\n\nSalva pra testar no próximo texto.\n\n#inteligenciaartificial #prompts #produtividade",
-    "plataformas": ["instagram", "tiktok", "threads"],
+    "titulo": "Para de pedir pra IA “melhorar a petição”",
+    "legenda": "Para de pedir pra IA “melhorar a petição”. Faz isso aqui no lugar 👇\n\nDê contexto, exemplo e critério, e a revisão muda de nível.\n\nSalva para testar na próxima peça.\n\n#iaparaadvogados #advocacia #prompts",
+    "plataformas": [
+      "instagram",
+      "tiktok",
+      "threads"
+    ],
     "dataHora": "2026-11-26T18:30",
     "status": "publicado"
   },
   {
     "id": "p02",
-    "titulo": "Testei o novo modo agente — vale a pena?",
-    "legenda": "Testei o novo modo agente por 7 dias. Aqui vai o que ninguém te conta 👇\n\n#ia #ferramentas #criadordeconteudo",
-    "plataformas": ["instagram", "youtube"],
+    "titulo": "Testei a IA no WhatsApp do escritório: vale a pena?",
+    "legenda": "Deixei a IA rascunhar minhas respostas para clientes por 7 dias. O que ninguém te conta 👇\n\n#iaparaadvogados #advocacia #atendimento",
+    "plataformas": [
+      "instagram",
+      "youtube"
+    ],
     "dataHora": "2026-12-07T12:00",
     "status": "agendado"
   },
   {
     "id": "p03",
-    "titulo": "3 automações para quem trabalha sozinha",
-    "legenda": "3 automações que me devolveram 5 horas por semana. A segunda é a mais simples 👇\n\n#automação #empreendedorismo #ia",
-    "plataformas": ["instagram", "linkedin", "tiktok"],
+    "titulo": "3 tarefas do escritório para entregar à IA",
+    "legenda": "3 tarefas do escritório que a IA já faz bem. A segunda é a mais simples 👇\n\n#iaparaadvogados #advocacia #produtividade",
+    "plataformas": [
+      "instagram",
+      "linkedin",
+      "tiktok"
+    ],
     "dataHora": "2026-12-09T19:00",
     "status": "agendado"
   },
   {
     "id": "p04",
-    "titulo": "Bastidores do meu setup de gravação",
+    "titulo": "Bastidores: meu setup de gravação no escritório",
     "legenda": "",
-    "plataformas": ["instagram"],
+    "plataformas": [
+      "instagram"
+    ],
     "dataHora": "2026-12-11T09:00",
     "status": "rascunho"
   }

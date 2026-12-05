@@ -2,7 +2,7 @@
 
 # Painel de Conteúdo — guia do projeto
 
-Painel para o negócio de uma criadora de conteúdo (nicho: IA e produtividade), com cinco páginas:
+Painel para o negócio de uma criadora de conteúdo, perfil **@heloisarodrigues.adv**. **Nicho: IA para advogados e para pessoas iniciantes em IA** (corrigido em 05/12/2026; a primeira versão supunha “IA e produtividade”). Cinco páginas:
 
 | Rota | Página | O que faz |
 |---|---|---|
@@ -10,7 +10,7 @@ Painel para o negócio de uma criadora de conteúdo (nicho: IA e produtividade),
 | `/metricas` | Métricas | Views, salvamentos e novos seguidores da semana vs. anterior; Reels que **bombaram** |
 | `/agendador` | Agendador | Agenda um post em várias plataformas com um clique; a legenda é **gerada sozinha** e adaptada a cada rede |
 | `/calendario` | Calendário de conteúdo | Grade mensal + lista, preenchida pelo comando **`/roteiro`**, com gancho e ângulo |
-| `/tendencias` | Tendências | Notícias de IA de **12 fontes**, marcadas pelo potencial de gancho (1 a 5) |
+| `/tendencias` | Tendências | Notícias **reais** de IA no Direito e de ferramentas (CNJ, STJ, tribunais, OAB, ConJur, Migalhas…), marcadas pelo potencial de gancho (1 a 5) |
 
 **Páginas removidas (05/12/2026), a pedido:** Banco de ganchos (`/ganchos`) e Concorrentes (`/concorrentes`), com seus componentes, dados (`ganchos.json`, `concorrentes.json`), tipos e o botão "Salvar gancho" de Tendências. O campo `gancho` (a frase de abertura) continua em sugestões, calendário e agendador; só o banco de modelos saiu. Para recuperar, ver o histórico do git.
 
@@ -75,10 +75,10 @@ scripts/artefato.mjs         # monta artefato-dist/ (npm run artefato)
 
 ## Personalização (placeholders)
 
-O pedido original veio com `[SUA COR]` e `[SEU @]` sem preencher. A cor foi definida depois (**tons de azul marinho**); o @ e o nome continuam provisórios. Tudo fica **centralizado em um único arquivo**, `src/config/site.ts`:
+O pedido original veio com `[SUA COR]` e `[SEU @]` sem preencher. Depois a usuária definiu a cor (**tons de azul marinho**) e informou o perfil (@heloisarodrigues.adv). Tudo fica **centralizado em um único arquivo**, `src/config/site.ts`:
 
-- `handle: "@seuarroba"` → aparece no topo da barra lateral (e a inicial vira o avatar).
-- `displayName: "Seu Nome"`.
+- `handle: "@heloisarodrigues.adv"` → aparece no topo da barra lateral (e a inicial vira o avatar).
+- `displayName: "Heloisa Rodrigues"`.
 - `accent: "#5b9bff"` (azul claro) → cor de destaque. Contraste 6,6:1 sobre o fundo e 6:1 sobre os cartões. (Até a troca para marinho era um rosa provisório, `#ff4f8b`.)
 - `accentForeground: "#0a1530"` (marinho quase preto) → texto sobre a cor de destaque (6,5:1). Para cores claras/vibrantes use quase-preto; para cores escuras use branco. Mantenha contraste ≥ 4.5:1.
 
@@ -140,8 +140,8 @@ Para atualizar o artefato depois de mudar o painel: `npm run artefato` e publica
 
 ## Sugestões de conteúdo (pesquisa real)
 
-- **Dados reais, não de exemplo.** `src/data/sugestoes.json` vem de pesquisa na web (primeira rodada: 05/12/2026, notícias de 05/11 a 05/12). Regra: cada pauta confirmada em fonte oficial ou veículo grande; o que só aparecia em agregador foi descartado.
-- **Cada sugestão traz `cuidados`:** o que não afirmar no vídeo (não confirmado, só EUA, número de terceiros). Aparece em destaque amarelo antes das fontes, para a checagem acontecer antes de gravar.
+- **Dados reais, não de exemplo.** `src/data/sugestoes.json` vem de pesquisa na web (rodada atual: 05/12/2026, notícias de 18/10 a 05/12, já no nicho de IA para advogados e iniciantes). Regra: cada pauta confirmada em fonte oficial (CNJ, tribunais, OAB) ou veículo grande (ConJur, Migalhas, Tecnoblog…); o que só aparecia em blog foi descartado. Pelo menos 3 pautas são de utilidade para iniciantes (prompt, checklist, passo a passo).
+- **Cada sugestão traz `cuidados`:** o que não afirmar no vídeo (não confirmado, decisão provisória, quem de fato foi multado, número de processo só citado em blog). Aparece em destaque amarelo antes das fontes, para a checagem acontecer antes de gravar.
 - **Valores pessoais ficam em branco** (`R$ ___`): o roteiro nunca inventa resultado da criadora.
 - **Datas sugeridas** evitam dias já ocupados no calendário e põem primeiro as pautas que envelhecem rápido (`porQueAgora` diz até quando valem).
 - **Tela mestre-detalhe:** lista por data à esquerda e o roteiro completo à direita (no celular, empilhado e com rolagem automática até o detalhe). Ações: adicionar ao calendário (vira entrada `origem: "sugestões"`, `status: "roteirizado"`, com o roteiro em texto), copiar roteiro, copiar legenda.
@@ -155,7 +155,7 @@ Ao editar qualquer JSON, siga `src/lib/types.ts` e rode `npx tsc --noEmit`.
 
 ## Dados de exemplo e integrações futuras
 
-Fora a página de Sugestões, todos os números e manchetes são **fictícios**, e a barra lateral mostra um selo "Dados de exemplo". As 12 fontes de Tendências são veículos reais de IA/tecnologia, mas as manchetes e resumos são inventados e os links apontam só para a página principal de cada fonte. Remova o selo (`Rodape` em `sidebar.tsx`) quando os dados forem reais.
+**Sugestões e Tendências são pesquisa real** (Tendências: notícias com link direto, data confirmada e fonte listada; atualizadas junto com o `/sugestoes`). **Métricas, Calendário e Agendador usam dados de exemplo** (números fictícios, temas já no nicho jurídico), e a barra lateral mostra um selo "Dados de exemplo" dizendo isso. Remova o selo (`Rodape` em `sidebar.tsx`) quando esses dados forem reais.
 
 Integrações pendentes, e onde cada uma entra:
 
@@ -164,7 +164,7 @@ Integrações pendentes, e onde cada uma entra:
 | Métricas reais do Instagram | **Caminho sugerido:** conectar o Metricool ou o Windsor.ai como conector no claude.ai; um comando do Claude Code lê os números por ele e grava `metricas.json` (mesmo esquema do `/roteiro`). **Alternativa:** API oficial do Instagram (conta profissional + app de desenvolvedor da Meta) com o token só no servidor (`.env.local`), e `getMetricas()` buscando da API. Ler o perfil direto do instagram.com não funciona: o site exige login e bloqueia leitura automática |
 | Legenda com IA (ex.: API do Claude) | trocar `gerarLegenda` por chamada a uma rota `/api/...`, **mantendo a assinatura**; a chave da API fica só no servidor (`.env.local`, nunca no client) |
 | Publicação real nas plataformas | `agendar()` em `components/agendador/agendador.tsx` → rota que chama as APIs de cada rede |
-| Notícias das 12 fontes (RSS) + nota de potencial | tarefa diária que lê os feeds, dá a nota e grava `tendencias.json` |
+| Tendências automáticas | hoje o `/sugestoes` regrava `tendencias.json`; para rotina, agendar o comando ou uma tarefa que leia os feeds das fontes e grave o JSON |
 | Persistência entre dispositivos | trocar `usePersistedState` e os JSON por um banco |
 
 ## Convenções para quem for editar

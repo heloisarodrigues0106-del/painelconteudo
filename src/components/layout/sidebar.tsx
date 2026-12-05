@@ -77,7 +77,7 @@ function Rodape() {
   return (
     <div className="text-muted-foreground mt-auto px-5 py-4 text-xs leading-relaxed">
       <span className="bg-warning/15 text-warning rounded px-1.5 py-0.5 font-medium">Dados de exemplo</span>
-      <p className="mt-2">Troque o @ e a cor em <code className="text-foreground">src/config/site.ts</code>.</p>
+      <p className="mt-2">Métricas, calendário e agendador. Sugestões e tendências vêm de pesquisa real.</p>
     </div>
   );
 }
