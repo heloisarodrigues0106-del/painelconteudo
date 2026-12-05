@@ -2,7 +2,11 @@
 
 # Painel de Conteúdo — guia do projeto
 
-Painel para o negócio de uma criadora de conteúdo, perfil **@heloisarodrigues.adv**. **Nicho: IA para advogados e para pessoas iniciantes em IA** (corrigido em 05/12/2026; a primeira versão supunha “IA e produtividade”). Cinco páginas:
+Painel para o negócio de uma criadora de conteúdo, perfil **@heloisarodrigues.adv**. **Nicho: IA para advogados, para pessoas iniciantes em IA e a jornada da criadora para legal engineer** (corrigido em 05/12/2026; a primeira versão supunha “IA e produtividade”).
+
+**Perfil (informado pela usuária):** advogada iniciando carreira de **legal engineer**, o que vira uma série em primeira pessoa (carreira, vagas, mapeamento de processos, automação, governança). **Já publicado, não repetir o básico:** o que é IA, prompts, como montar prompts, NotebookLM. A lista fica também em `.claude/commands/sugestoes.md`.
+
+Cinco páginas:
 
 | Rota | Página | O que faz |
 |---|---|---|
@@ -140,7 +144,7 @@ Para atualizar o artefato depois de mudar o painel: `npm run artefato` e publica
 
 ## Sugestões de conteúdo (pesquisa real)
 
-- **Dados reais, não de exemplo.** `src/data/sugestoes.json` vem de pesquisa na web (rodada atual: 05/12/2026, notícias de 18/10 a 05/12, já no nicho de IA para advogados e iniciantes). Regra: cada pauta confirmada em fonte oficial (CNJ, tribunais, OAB) ou veículo grande (ConJur, Migalhas, Tecnoblog…); o que só aparecia em blog foi descartado. Pelo menos 3 pautas são de utilidade para iniciantes (prompt, checklist, passo a passo).
+- **Dados reais, não de exemplo.** `src/data/sugestoes.json` vem de pesquisa na web (rodada atual: 05/12/2026, notícias de 18/10 a 05/12, já no nicho de IA para advogados e iniciantes). Regra: cada pauta confirmada em fonte oficial (CNJ, tribunais, OAB) ou veículo grande (ConJur, Migalhas, Tecnoblog…); o que só aparecia em blog foi descartado. Pelo menos 3 pautas são de utilidade prática (checklist, passo a passo) e pelo menos 2 são da série de legal engineering; nada que repita o básico já publicado.
 - **Cada sugestão traz `cuidados`:** o que não afirmar no vídeo (não confirmado, decisão provisória, quem de fato foi multado, número de processo só citado em blog). Aparece em destaque amarelo antes das fontes, para a checagem acontecer antes de gravar.
 - **Valores pessoais ficam em branco** (`R$ ___`): o roteiro nunca inventa resultado da criadora.
 - **Datas sugeridas** evitam dias já ocupados no calendário e põem primeiro as pautas que envelhecem rápido (`porQueAgora` diz até quando valem).

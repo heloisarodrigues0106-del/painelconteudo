@@ -37,6 +37,7 @@ const HASHTAGS: [RegExp, string][] = [
   [/\b(oab|exame da ordem)/i, "#oab"],
   [/(lgpd|dados pessoais|sigilo|privacidade)/i, "#lgpd"],
   [/(iniciante|come[cç]ando|primeiro prompt)/i, "#iniciantes"],
+  [/(legal engineer|legal ops|lawtech|engenharia jur)/i, "#legalengineer"],
   [/(produtiv|tempo|rotina|horas)/i, "#produtividade"],
   [/(ferramenta|app|site)/i, "#ferramentasdeia"],
   [/(golpe|seguran)/i, "#segurançadigital"],

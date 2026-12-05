@@ -4,7 +4,7 @@
     "inicio": "2026-10-18",
     "fim": "2026-12-05"
   },
-  "metodo": "Nicho: IA para advogados e para quem está começando. Busca na web por notícias de IA no Direito (CNJ, tribunais, OAB, proteção de dados) e por ferramentas úteis para iniciantes, de 18/10 a 05/12/2026. Cada pauta foi conferida em fonte oficial (CNJ, STJ, TJDFT, OAB) ou em veículo grande (ConJur, Migalhas, heise, Neowin); o que só aparecia em blogs foi descartado.",
+  "metodo": "Nicho: IA para advogados, para quem está começando e a jornada para legal engineer. Pautas que repetem o básico já publicado no perfil (o que é IA, prompts, como montar prompts, NotebookLM) ficam de fora. Busca na web de 18/10 a 05/12/2026; cada pauta conferida em fonte oficial (CNJ, STJ, TJDFT, OAB) ou veículo grande (ConJur, Migalhas, JOTA, ABA Journal); o que só aparecia em blogs foi descartado.",
   "sugestoes": [
     {
       "id": "s01",
@@ -82,10 +82,10 @@
       ]
     },
     {
-      "id": "s02",
-      "titulo": "STJ multa advogados em R$ 20 mil por esconder comando para a IA na petição",
-      "pauta": "A 1ª Turma do STJ aplicou multa pessoal de R$ 20 mil a advogados que inseriram comandos ocultos (prompt injection) num recurso especial: dois blocos de texto na camada de texto do PDF, invisíveis na página, um deles em letra branca sobre fundo branco perto das assinaturas. O relator, ministro Paulo Sérgio Domingues, viu ato atentatório à dignidade da Justiça, e o caso foi comunicado à OAB do Paraná e ao MPF.",
-      "porQueAgora": "Decisão de 20/10, ainda citada em toda discussão sobre IA nos tribunais, e a prática continua sendo flagrada. Pauta de alerta que não envelhece rápido; vale até o fim de dezembro.",
+      "id": "s09",
+      "titulo": "O que faz um legal engineer, a carreira que eu estou começando",
+      "pauta": "Segundo o ABA Journal, no 1º semestre de 2026, 46 advogados saíram de grandes escritórios americanos (Am Law 200) para empresas de IA, e 15 deles viraram legal engineers, segundo relatório da Firm Prospects. A função ainda não tem definição fixa: em geral, é quem traduz o problema jurídico para a tecnologia e desenha fluxos com IA. No Brasil, uma coluna do JOTA comenta a Legal Engineering Academy de Stanford, anunciada em setembro, e lembra que “engenharia” aqui não exige programar.",
+      "porQueAgora": "A reportagem do ABA Journal (nov/2026) colocou o cargo em evidência, e é a abertura natural de uma série sobre a sua transição de carreira. Vale o mês todo.",
       "potencialGancho": 5,
       "formato": "reels",
       "plataformas": [
@@ -94,66 +94,65 @@
         "tiktok"
       ],
       "dataSugerida": "2026-12-08",
-      "duracao": "40–55s",
-      "gancho": "Advogados esconderam um recado em letra branca na petição, pra tentar enganar a IA do tribunal. Deu R$ 20 mil de multa.",
-      "angulo": "Explicar o que é prompt injection em linguagem de iniciante e por que tentar “hackear” a IA do tribunal é a pior ideia do ano.",
+      "duracao": "50–60s",
+      "gancho": "Advogados estão saindo dos maiores escritórios do mundo pra virar uma coisa que quase ninguém conhece no Brasil: legal engineer. E eu tô começando essa carreira.",
+      "angulo": "Abrir uma série pessoal: explicar o cargo sem jargão, com o dado de mercado, e contar por que você escolheu esse caminho. Você vira referência ao documentar a transição.",
       "roteiro": [
         {
           "marcador": "0–3s",
-          "fala": "Advogados esconderam um recado em letra branca na petição pra enganar a IA do tribunal.",
-          "naTela": "Você segurando uma folha branca contra a luz; texto: Letra branca na petição"
+          "fala": "Advogados estão saindo dos maiores escritórios do mundo pra virar legal engineer.",
+          "naTela": "Você pra câmera; texto: Legal engineer?"
         },
         {
           "marcador": "3–15s",
-          "fala": "Funciona assim: o tribunal usa IA pra ajudar a ler os processos. Aí alguém escreve uma ordem pra IA, em letra branca no fundo branco. O juiz não vê. A máquina lê.",
-          "naTela": "Animação simples: página branca → texto aparece ao selecionar; legenda: “prompt injection”"
+          "fala": "No primeiro semestre deste ano, 46 advogados deixaram grandes escritórios americanos pra trabalhar em empresas de IA. 15 deles viraram legal engineers.",
+          "naTela": "Texto: 46 saíram · 15 viraram legal engineers (fonte: ABA Journal / Firm Prospects)"
         },
         {
-          "marcador": "15–28s",
-          "fala": "No STJ, eram dois blocos de texto escondidos no PDF, um deles perto das assinaturas. A ideia era fazer a IA concordar com a defesa.",
-          "naTela": "Texto: 2 blocos ocultos no PDF · 1 em branco sobre branco"
+          "marcador": "15–30s",
+          "fala": "Mas o que é isso? É quem entende o Direito e a tecnologia o bastante pra traduzir um problema jurídico num fluxo que a IA consegue ajudar, com revisão humana no lugar certo.",
+          "naTela": "Desenho simples: problema jurídico → fluxo → IA + revisão"
         },
         {
-          "marcador": "28–40s",
-          "fala": "Resultado: multa pessoal de 20 mil reais pros advogados, por ato contra a dignidade da Justiça. E o caso foi mandado pra OAB e pro Ministério Público Federal.",
-          "naTela": "Texto: R$ 20 mil + comunicação à OAB-PR e ao MPF"
+          "marcador": "30–42s",
+          "fala": "E não, não precisa ser programador. Precisa pensar em processo: quem faz o quê, onde trava, onde a máquina ajuda e onde só o advogado decide.",
+          "naTela": "Texto: não precisa programar · precisa pensar em processo"
         },
         {
-          "marcador": "40–52s",
-          "fala": "A IA do tribunal não decide sozinha, e tentar manipular ela vira processo disciplinar. Use IA pra trabalhar melhor, não pra trapacear.",
-          "naTela": "Texto: IA pra trabalhar, não pra trapacear"
+          "marcador": "42–56s",
+          "fala": "Eu tô começando essa carreira agora, e vou mostrar tudo aqui: o que estou estudando, o que funciona, o que dá errado. Me segue pra acompanhar.",
+          "naTela": "Texto: Série — minha jornada para legal engineer"
         }
       ],
-      "cta": "Salva e manda pro colega que acha que “ninguém vai perceber”.",
-      "legenda": "Advogados esconderam comandos para a IA dentro da petição, em letra branca no fundo branco. O STJ percebeu.\n\n→ multa pessoal de R$ 20 mil\n→ ato atentatório à dignidade da Justiça\n→ caso comunicado à OAB-PR e ao MPF\n\nO nome disso é prompt injection, e os tribunais já estão de olho.\n\nVocê sabia que dava pra esconder texto assim num PDF?\n\n#iaparaadvogados #advocacia #stj #inteligenciaartificial #direito",
+      "cta": "Me segue pra acompanhar a série e comenta o que você quer saber sobre a carreira.",
+      "legenda": "Legal engineer: a profissão que está tirando advogados dos grandes escritórios.\n\nNo 1º semestre de 2026, 46 advogados saíram de grandes escritórios americanos para empresas de IA, e 15 viraram legal engineers.\n\nÉ quem traduz o problema jurídico em um fluxo com tecnologia, com revisão humana no lugar certo. E não precisa programar.\n\nEu estou começando essa carreira e vou documentar tudo aqui. Bora junto?\n\n#legalengineer #iaparaadvogados #advocacia #carreirajuridica #lawtech",
       "cuidados": [
-        "Os veículos divergem sobre o tamanho do texto escondido (cerca de 1.500 caracteres na ConJur; dois blocos de 1.576 na Migalhas). Não cite o número exato.",
-        "Não diga que a IA do STJ decide processos: ela é ferramenta de apoio.",
-        "Há um projeto de lei sobre comandos ocultos em processos (citado como PL 4.274/2026), mas só blogs o mencionam. Não cite sem conferir na Câmara."
+        "Os números (46 e 15) são de escritórios dos EUA, segundo a Firm Prospects citada pelo ABA Journal; não diga que é tendência medida no Brasil.",
+        "Não cite salários americanos como referência para o Brasil.",
+        "O cargo não tem definição única; apresente a sua definição como “em geral” ou “no meu entendimento”.",
+        "Fale da sua trajetória só com o que é verdade hoje (ex.: “comecei a estudar em ___”)."
       ],
       "fontes": [
         {
-          "titulo": "Novo caso de prompt injection: STJ multa advogados em R$ 20 mil por ato contra a dignidade da Justiça",
-          "veiculo": "STJ (notícias)",
-          "url": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/20102026-Novo-caso-de-prompt-injection-STJ-multa-advogados-em-R--20-mil-por-ato-contra-a-dignidade-da-Justica.aspx",
-          "data": "2026-10-20"
+          "titulo": "The rise of the legal engineer",
+          "veiculo": "ABA Journal",
+          "url": "https://www.abajournal.com/web/article/the-rise-of-the-legal-engineer"
         },
         {
-          "titulo": "STJ multa advogados em R$ 20 mil por uso de prompt injection",
-          "veiculo": "ConJur",
-          "url": "https://conjur.com.br/2026-out-20/stj-multa-advogados-em-r-20-mil-por-uso-de-prompt-injection-em-peticao/",
-          "data": "2026-10-20"
+          "titulo": "Stanford aposta no Legal Engineering; o que o Brasil precisa construir agora?",
+          "veiculo": "JOTA",
+          "url": "https://www.jota.info/opiniao-e-analise/colunas/regulacao-e-novas-tecnologias/stanford-aposta-no-legal-engineering-o-que-o-brasil-precisa-construir-agora"
         },
         {
-          "titulo": "1ª turma aplica multa a advogados em caso inédito de prompt injection",
-          "veiculo": "Migalhas",
-          "url": "https://www.migalhas.com.br/quentes/466908/1-turma-aplica-multa-a-advogados-em-caso-inedito-de-prompt-injection"
+          "titulo": "Legal Engineers: The New AI Role Reshaping Law",
+          "veiculo": "Stanford Law School",
+          "url": "https://law.stanford.edu/podcast/legal-engineers-the-new-ai-role-reshaping-law/"
         }
       ],
       "tags": [
-        "stj",
-        "prompt injection",
-        "ética"
+        "legal engineer",
+        "carreira",
+        "série"
       ]
     },
     {
@@ -319,10 +318,10 @@
       ]
     },
     {
-      "id": "s05",
-      "titulo": "Seu primeiro prompt jurídico: resumir um processo sem expor o cliente",
-      "pauta": "Resumo de autos é um dos usos mais comuns de IA entre juízes e servidores, segundo a pesquisa do CNJ divulgada em 01/12. E os padrões ibero-americanos sobre dados pessoais em IA, aprovados em 18/11 pela rede presidida pela ANPD, reforçam a minimização de dados: usar só o necessário.",
-      "porQueAgora": "Gancha na pesquisa do CNJ (dez/2026) e entrega algo que a iniciante consegue fazer hoje. Conteúdo de utilidade, vale o mês todo.",
+      "id": "s10",
+      "titulo": "Antes de automatizar, mapeie: o trabalho de legal engineer que ninguém mostra",
+      "pauta": "Na ação contra a plataforma de IA Enter, a OAB/SP não pediu a proibição da ferramenta: pediu revisão humana e auditorias. E 97,1% dos magistrados que usam IA dizem revisar sempre o resultado (CNJ, dez/2026). Desenhar onde a IA entra e onde a revisão humana acontece é justamente o trabalho de processo de um legal engineer.",
+      "porQueAgora": "Gancha no caso OAB/SP x Enter (decisão provisória em 19/11) e na pesquisa do CNJ (01/12). Conteúdo prático da série de legal engineering; vale o mês todo.",
       "potencialGancho": 4,
       "formato": "carrossel",
       "plataformas": [
@@ -331,58 +330,70 @@
       ],
       "dataSugerida": "2026-12-15",
       "duracao": "8 slides",
-      "gancho": "O jeito certo de pedir pra IA resumir um processo, sem colocar o nome do seu cliente em lugar nenhum.",
-      "angulo": "Tutorial para quem nunca usou IA no trabalho: um modelo de prompt pronto + a regra de anonimizar antes de colar.",
+      "gancho": "A OAB pediu “revisão humana e auditoria” para uma IA jurídica. Sabe quem desenha isso dentro de um escritório? Um legal engineer.",
+      "angulo": "Mostrar o lado menos glamouroso e mais valioso da carreira: mapear um processo antes de colocar IA, com um exemplo de triagem de novos clientes.",
       "roteiro": [
         {
           "marcador": "Slide 1",
-          "fala": "Seu primeiro prompt jurídico: resumir um processo sem expor o cliente.",
-          "naTela": "Título; selo “para iniciantes”"
+          "fala": "Antes de automatizar, mapeie. O trabalho de legal engineer que ninguém mostra.",
+          "naTela": "Título + selo “série legal engineer”"
         },
         {
           "marcador": "Slide 2",
-          "fala": "Resumo de autos é um dos usos mais comuns de IA entre juízes e servidores, segundo o CNJ. Se eles fazem, você pode fazer, com cuidado.",
-          "naTela": "Dado do CNJ + fonte"
+          "fala": "No caso OAB/SP x Enter, a Ordem não pediu para proibir a IA: pediu revisão humana e auditoria. É isso que se desenha num processo bem feito.",
+          "naTela": "Citação do pedido + fonte"
         },
         {
           "marcador": "Slide 3",
-          "fala": "Antes de colar: troque nomes, CPF, endereço e qualquer dado que identifique alguém por [AUTOR], [RÉU], [EMPRESA].",
-          "naTela": "Antes/depois de um trecho anonimizado"
+          "fala": "Passo 1: escolha um processo repetitivo. Exemplo: triagem de novos clientes.",
+          "naTela": "Ícone de funil"
         },
         {
           "marcador": "Slide 4",
-          "fala": "O prompt: “Você é assistente de um escritório de advocacia. Resuma o texto abaixo em 5 tópicos: partes (como estão anonimizadas), pedido, principais fatos, fase atual e prazos mencionados. Não invente nada que não esteja no texto.”",
-          "naTela": "Prompt em caixa, fácil de printar"
+          "fala": "Passo 2: desenhe como é hoje. Quem recebe o contato, que perguntas faz, quanto tempo leva, onde trava.",
+          "naTela": "Fluxograma simples com 5 caixas"
         },
         {
           "marcador": "Slide 5",
-          "fala": "Peça também: “Indique a página ou o trecho de onde tirou cada informação.” Assim você confere rápido.",
-          "naTela": "Texto: peça a origem de cada ponto"
+          "fala": "Passo 3: marque onde a IA pode ajudar (resumir o relato, organizar documentos, sugerir a área do Direito) e onde só o advogado decide (aceitar o caso, orientar o cliente).",
+          "naTela": "Caixas em duas cores: IA ajuda · advogado decide"
         },
         {
           "marcador": "Slide 6",
-          "fala": "Confira os prazos no processo original. Sempre. A IA pode errar data e contagem.",
-          "naTela": "Ícone de calendário; “prazo: confira no original”"
+          "fala": "Passo 4: defina o ponto de revisão humana e registre o que a IA fez. Isso é a sua auditoria.",
+          "naTela": "Check + registro"
         },
         {
           "marcador": "Slide 7",
-          "fala": "Veja nas configurações da ferramenta se as suas conversas são usadas para treinar o modelo e desligue, se puder.",
-          "naTela": "Texto: configurações → dados/privacidade"
+          "fala": "Passo 5: meça antes e depois. Tempo por triagem: ___ antes, ___ depois.",
+          "naTela": "Valores em branco para você preencher com dado real"
         },
         {
           "marcador": "Slide 8",
-          "fala": "Salva e testa no próximo processo. Depois me conta quanto tempo economizou.",
-          "naTela": "CTA"
+          "fala": "Ferramenta vem depois. Processo vem primeiro.",
+          "naTela": "Fecho + CTA"
         }
       ],
-      "cta": "Salva e testa no próximo processo. Depois me conta quanto tempo economizou.",
-      "legenda": "Primeiro prompt jurídico para quem está começando: resumir um processo em 5 tópicos 👇\n\nRegra de ouro: anonimize ANTES de colar. Nome, CPF, endereço → [AUTOR], [RÉU].\n\nPeça para a IA indicar de onde tirou cada informação, e confira os prazos no original.\n\nO prompt completo está no carrossel. Salva para usar amanhã.\n\n#iaparaadvogados #advocacia #prompts #inteligenciaartificial #iniciantes",
+      "cta": "Salva e me conta qual processo do seu escritório você mapearia primeiro.",
+      "legenda": "Antes de colocar IA em qualquer coisa no escritório: mapeie o processo.\n\nNo caso OAB/SP x Enter, o pedido não foi proibir a IA, foi revisão humana e auditoria. Quem desenha isso é um legal engineer.\n\n1. Escolha um processo repetitivo\n2. Desenhe como é hoje\n3. Marque onde a IA ajuda e onde só o advogado decide\n4. Defina a revisão humana e registre\n5. Meça antes e depois\n\nQual processo você mapearia primeiro?\n\n#legalengineer #legalops #iaparaadvogados #advocacia #automacao",
       "cuidados": [
-        "Não diga que alguma ferramenta é “aprovada pela OAB” ou “compatível com a LGPD”: nenhuma fonte desta pesquisa afirma isso.",
-        "Os padrões da rede ibero-americana são orientadores e não substituem a LGPD; não fale em multa nova.",
-        "As opções de privacidade mudam de ferramenta para ferramenta e de plano para plano; mostre na tela só a que você usa e conferiu."
+        "A decisão no caso Enter é provisória; não diga que a OAB ganhou ou perdeu.",
+        "Os números de antes e depois ficam em branco até você ter um dado real; não invente economia de tempo.",
+        "O exemplo de triagem não pode mostrar dados de cliente reais na tela."
       ],
       "fontes": [
+        {
+          "titulo": "OAB SP aciona Justiça contra empresa de IA para estabelecer limites à automação e proteger atividades privativas da advocacia",
+          "veiculo": "OAB SP",
+          "url": "https://www.oabsp.org.br/noticia/26-10-07-1742-oab-sp-aciona-justica-contra-empresa-de-ia-para-estabelecer-limites-a-automacao-e-proteger-atividades-privativas-da-advocacia",
+          "data": "2026-10-07"
+        },
+        {
+          "titulo": "Serviço jurídico com IA, por si, não é ato privativo da advocacia",
+          "veiculo": "ConJur",
+          "url": "https://conjur.com.br/2026-nov-19/servico-juridico-com-ia-por-si-nao-e-atividade-privativa-da-advocacia/",
+          "data": "2026-11-19"
+        },
         {
           "titulo": "Em dois anos, IA generativa integra rotina de trabalho de 84% de magistrados consultados pelo CNJ",
           "veiculo": "Portal CNJ",
@@ -390,16 +401,15 @@
           "data": "2026-12-01"
         },
         {
-          "titulo": "Rede Ibero-Americana de Proteção de Dados, presidida pela ANPD, aprova padrões para uso de IA",
-          "veiculo": "TI Inside",
-          "url": "https://tiinside.com.br/19/11/2026/rede-ibero-americana-de-protecao-de-dados-presidida-pela-anpd-aprova-padroes-para-uso-de-ia/",
-          "data": "2026-11-19"
+          "titulo": "Legal engineers reshaping modern law firms",
+          "veiculo": "ABA — Law Technology Today",
+          "url": "https://www.americanbar.org/groups/law_practice/resources/law-technology-today/2025/legal-engineers-reshaping-modern-law-firms/"
         }
       ],
       "tags": [
-        "prompts",
-        "iniciantes",
-        "lgpd"
+        "legal engineer",
+        "processos",
+        "legal ops"
       ]
     },
     {
@@ -478,79 +488,86 @@
       ]
     },
     {
-      "id": "s07",
-      "titulo": "Preciso pagar o ChatGPT para advogar com IA?",
-      "pauta": "Em 23/11, a OpenAI colocou o GPT-6.2 na conversa padrão do ChatGPT, mas só para os planos pagos (Plus, Pro, Business e Enterprise); quem usa o gratuito e o Go ficou de fora, sem previsão.",
-      "porQueAgora": "Mudança de 23/11; a dúvida “vale assinar?” aparece muito em fim de ano, com o planejamento de 2027. Vale até cerca de 20/12.",
-      "potencialGancho": 3,
+      "id": "s02",
+      "titulo": "STJ multa advogados em R$ 20 mil por esconder comando para a IA na petição",
+      "pauta": "A 1ª Turma do STJ aplicou multa pessoal de R$ 20 mil a advogados que inseriram comandos ocultos (prompt injection) num recurso especial: dois blocos de texto na camada de texto do PDF, invisíveis na página, um deles em letra branca sobre fundo branco perto das assinaturas. O relator, ministro Paulo Sérgio Domingues, viu ato atentatório à dignidade da Justiça, e o caso foi comunicado à OAB do Paraná e ao MPF.",
+      "porQueAgora": "Decisão de 20/10, ainda citada em toda discussão sobre IA nos tribunais, e a prática continua sendo flagrada. Pauta de alerta que não envelhece rápido; vale até o fim de dezembro.",
+      "potencialGancho": 5,
       "formato": "reels",
       "plataformas": [
         "instagram",
+        "linkedin",
         "tiktok"
       ],
       "dataSugerida": "2026-12-19",
-      "duracao": "35–45s",
-      "gancho": "O ChatGPT ganhou um modelo novo, e quem usa a versão grátis ficou de fora. Mas pra quem está começando na advocacia, isso muda pouco. Eu explico.",
-      "angulo": "Tirar a ansiedade de quem está começando: a versão grátis já ensina o método; pagar faz sentido depois, e o que pesa é privacidade e conferência, não o modelo da vez.",
+      "duracao": "40–55s",
+      "gancho": "Advogados esconderam um recado em letra branca na petição, pra tentar enganar a IA do tribunal. Deu R$ 20 mil de multa.",
+      "angulo": "Explicar o que é prompt injection em linguagem de iniciante e por que tentar “hackear” a IA do tribunal é a pior ideia do ano.",
       "roteiro": [
         {
           "marcador": "0–3s",
-          "fala": "O ChatGPT ganhou modelo novo, e quem usa o grátis ficou de fora.",
-          "naTela": "Texto: GPT-6.2 · só planos pagos"
+          "fala": "Advogados esconderam um recado em letra branca na petição pra enganar a IA do tribunal.",
+          "naTela": "Você segurando uma folha branca contra a luz; texto: Letra branca na petição"
         },
         {
-          "marcador": "3–12s",
-          "fala": "Desde 23 de novembro, o GPT-6.2 é o padrão pra quem paga. No plano grátis, por enquanto, não tem previsão.",
-          "naTela": "Texto: Plus, Pro, Business, Enterprise ✓ · Grátis e Go ✗"
+          "marcador": "3–15s",
+          "fala": "Funciona assim: o tribunal usa IA pra ajudar a ler os processos. Aí alguém escreve uma ordem pra IA, em letra branca no fundo branco. O juiz não vê. A máquina lê.",
+          "naTela": "Animação simples: página branca → texto aparece ao selecionar; legenda: “prompt injection”"
         },
         {
-          "marcador": "12–25s",
-          "fala": "Se você está começando, minha opinião: aprende primeiro no grátis. Dar contexto, pedir estrutura, conferir a resposta. Isso vale em qualquer versão.",
-          "naTela": "Texto: Opinião: o método vale mais que o modelo"
+          "marcador": "15–28s",
+          "fala": "No STJ, eram dois blocos de texto escondidos no PDF, um deles perto das assinaturas. A ideia era fazer a IA concordar com a defesa.",
+          "naTela": "Texto: 2 blocos ocultos no PDF · 1 em branco sobre branco"
         },
         {
-          "marcador": "25–38s",
-          "fala": "Quando começar a usar todo dia com documento de cliente, aí sim compara os planos. Olha principalmente as opções de privacidade e de uso dos seus dados.",
-          "naTela": "Texto: antes de assinar → privacidade e dados"
+          "marcador": "28–40s",
+          "fala": "Resultado: multa pessoal de 20 mil reais pros advogados, por ato contra a dignidade da Justiça. E o caso foi mandado pra OAB e pro Ministério Público Federal.",
+          "naTela": "Texto: R$ 20 mil + comunicação à OAB-PR e ao MPF"
         },
         {
-          "marcador": "38–43s",
-          "fala": "Ferramenta nova sai todo mês. Saber usar fica.",
-          "naTela": "Texto final"
+          "marcador": "40–52s",
+          "fala": "A IA do tribunal não decide sozinha, e tentar manipular ela vira processo disciplinar. Use IA pra trabalhar melhor, não pra trapacear.",
+          "naTela": "Texto: IA pra trabalhar, não pra trapacear"
         }
       ],
-      "cta": "Me conta: você usa a versão grátis ou paga?",
-      "legenda": "O ChatGPT ganhou o GPT-6.2, mas só para quem paga. Quem usa a versão grátis ficou de fora, sem previsão.\n\nPra quem está começando a usar IA na advocacia, minha opinião: aprenda o método no grátis primeiro. Contexto, estrutura e conferência valem em qualquer versão.\n\nVai usar com documento de cliente todo dia? Aí compara os planos, olhando privacidade.\n\nVocê usa a versão grátis ou paga?\n\n#iaparaadvogados #chatgpt #advocacia #iniciantes #inteligenciaartificial",
+      "cta": "Salva e manda pro colega que acha que “ninguém vai perceber”.",
+      "legenda": "Advogados esconderam comandos para a IA dentro da petição, em letra branca no fundo branco. O STJ percebeu.\n\n→ multa pessoal de R$ 20 mil\n→ ato atentatório à dignidade da Justiça\n→ caso comunicado à OAB-PR e ao MPF\n\nO nome disso é prompt injection, e os tribunais já estão de olho.\n\nVocê sabia que dava pra esconder texto assim num PDF?\n\n#iaparaadvogados #advocacia #stj #inteligenciaartificial #direito",
       "cuidados": [
-        "Não cite preços: nenhuma fonte desta pesquisa trouxe valores em reais.",
-        "Os veículos divergem sobre o nome do modelo que ficou no plano grátis; não diga qual é.",
-        "“Aprender no grátis primeiro” é opinião sua; e não coloque documento de cliente em nenhuma versão sem anonimizar."
+        "Os veículos divergem sobre o tamanho do texto escondido (cerca de 1.500 caracteres na ConJur; dois blocos de 1.576 na Migalhas). Não cite o número exato.",
+        "Não diga que a IA do STJ decide processos: ela é ferramenta de apoio.",
+        "Há um projeto de lei sobre comandos ocultos em processos (citado como PL 4.274/2026), mas só blogs o mencionam. Não cite sem conferir na Câmara."
       ],
       "fontes": [
         {
-          "titulo": "OpenAI upgrades ChatGPT to GPT-6.2, but free users will have to wait",
-          "veiculo": "Neowin",
-          "url": "https://www.neowin.net/news/openai-upgrades-chatgpt-to-gpt-62-but-free-users-will-have-to-wait/",
-          "data": "2026-11-23"
+          "titulo": "Novo caso de prompt injection: STJ multa advogados em R$ 20 mil por ato contra a dignidade da Justiça",
+          "veiculo": "STJ (notícias)",
+          "url": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2026/20102026-Novo-caso-de-prompt-injection-STJ-multa-advogados-em-R--20-mil-por-ato-contra-a-dignidade-da-Justica.aspx",
+          "data": "2026-10-20"
         },
         {
-          "titulo": "OpenAI releases GPT-6.2 for ChatGPT",
-          "veiculo": "heise online",
-          "url": "https://www.heise.de/en/news/OpenAI-releases-GPT-6-2-for-ChatGPT-11535543.html"
+          "titulo": "STJ multa advogados em R$ 20 mil por uso de prompt injection",
+          "veiculo": "ConJur",
+          "url": "https://conjur.com.br/2026-out-20/stj-multa-advogados-em-r-20-mil-por-uso-de-prompt-injection-em-peticao/",
+          "data": "2026-10-20"
+        },
+        {
+          "titulo": "1ª turma aplica multa a advogados em caso inédito de prompt injection",
+          "veiculo": "Migalhas",
+          "url": "https://www.migalhas.com.br/quentes/466908/1-turma-aplica-multa-a-advogados-em-caso-inedito-de-prompt-injection"
         }
       ],
       "tags": [
-        "chatgpt",
-        "iniciantes",
-        "ferramentas"
+        "stj",
+        "prompt injection",
+        "ética"
       ]
     },
     {
-      "id": "s08",
-      "titulo": "Transforme uma lei ou um informativo em site de estudo com o Gemini Notebook",
-      "pauta": "O Gemini Notebook (o antigo NotebookLM, do Google) começou a liberar em 16/11, no mundo todo, para maiores de 18 anos, a criação de sites interativos a partir dos documentos que você envia. A ferramenta responde só com base nas suas fontes.",
-      "porQueAgora": "Recurso em liberação desde 16/11; bom para recesso forense e estudo de fim de ano (OAB, concursos, lei nova). Vale até o início de janeiro.",
-      "potencialGancho": 3,
+      "id": "s11",
+      "titulo": "Legal engineer no Brasil: as vagas existem, mas com outros nomes",
+      "pauta": "O título “legal engineer” ainda é raro e sem definição fixa, até lá fora: reportagens americanas mostram empresas usando nomes como “Innovation AI Developer”. No Brasil, a coluna do JOTA sobre a Legal Engineering Academy de Stanford discute o que o país precisa construir para formar esses profissionais. Na prática, as vagas aparecem como legal operations, gestão do conhecimento, inovação jurídica e automação de processos.",
+      "porQueAgora": "Fim de ano é época de planejar carreira para 2027; e o assunto ganhou força com a reportagem do ABA Journal (nov/2026). Vale até janeiro.",
+      "potencialGancho": 4,
       "formato": "carrossel",
       "plataformas": [
         "instagram",
@@ -558,74 +575,73 @@
       ],
       "dataSugerida": "2026-12-20",
       "duracao": "7 slides",
-      "gancho": "Peguei um informativo do STJ e transformei num site de estudo em 2 minutos. De graça.",
-      "angulo": "Uso de estudo, que é seguro para iniciantes: material público (lei, informativo, súmulas), nada de documento de cliente.",
+      "gancho": "Você procura “legal engineer” no LinkedIn e quase não acha vaga no Brasil. O problema é o nome que você está procurando.",
+      "angulo": "Utilidade de carreira: os nomes que as vagas usam no Brasil e o que cada uma pede, a partir da sua própria busca.",
       "roteiro": [
         {
           "marcador": "Slide 1",
-          "fala": "Um informativo do STJ virou um site de estudo em 2 minutos.",
-          "naTela": "Print do site gerado (gravar a sua tela)"
+          "fala": "Legal engineer no Brasil: as vagas existem, mas com outros nomes.",
+          "naTela": "Título + selo “série legal engineer”"
         },
         {
           "marcador": "Slide 2",
-          "fala": "A ferramenta é o Gemini Notebook, o antigo NotebookLM do Google. Desde novembro ele cria sites interativos a partir dos seus documentos.",
-          "naTela": "Texto: Gemini Notebook = antigo NotebookLM"
+          "fala": "Nem lá fora o cargo tem nome fixo. Tem escritório que chama de “Innovation AI Developer”.",
+          "naTela": "Texto + fonte"
         },
         {
           "marcador": "Slide 3",
-          "fala": "Passo 1: crie um caderno e envie o material. Pode ser uma lei, um informativo ou uma lista de súmulas, tudo público.",
-          "naTela": "Print: enviar fontes"
+          "fala": "No Brasil, procure por: legal operations (legal ops).",
+          "naTela": "Termo em destaque + 1 linha do que costuma pedir (preencher com a sua pesquisa)"
         },
         {
           "marcador": "Slide 4",
-          "fala": "Passo 2: no chat, peça para criar um site. Ex.: “make me a site com os principais pontos e um quiz de 10 perguntas”.",
-          "naTela": "Comando em caixa"
+          "fala": "Gestão do conhecimento jurídico.",
+          "naTela": "Termo + o que costuma pedir"
         },
         {
           "marcador": "Slide 5",
-          "fala": "Passo 3: navegue, faça o quiz e confira os pontos com o texto original.",
-          "naTela": "Print do quiz"
+          "fala": "Inovação jurídica e automação de processos jurídicos.",
+          "naTela": "Termos + o que costuma pedir"
         },
         {
           "marcador": "Slide 6",
-          "fala": "Atenção: use material público. Documento de cliente não entra aqui.",
-          "naTela": "Alerta em amarelo"
+          "fala": "O que se repete: entender o processo jurídico, organizar dados, testar ferramentas e conversar com o time de tecnologia. Programar é diferencial, não requisito em muitas delas.",
+          "naTela": "Lista curta"
         },
         {
           "marcador": "Slide 7",
-          "fala": "Testa no recesso e me conta qual matéria você transformou.",
+          "fala": "Eu estou fazendo essa busca agora. Quer que eu mostre as vagas que eu encontrar?",
           "naTela": "CTA"
         }
       ],
-      "cta": "Salva para estudar no recesso e me conta qual matéria você transformou.",
-      "legenda": "Transformei um informativo do STJ num site de estudo interativo, com quiz, em 2 minutos 👇\n\nFerramenta: Gemini Notebook (o antigo NotebookLM). Desde novembro ele cria sites a partir dos documentos que você envia.\n\nUse com material público: lei, informativo, súmulas. Documento de cliente, nunca.\n\nSalva para o recesso.\n\n#iaparaadvogados #estudos #oab #inteligenciaartificial #iniciantes",
+      "cta": "Comenta “vagas” se você quer que eu mostre o que encontrar.",
+      "legenda": "Procurou “legal engineer” e não achou vaga no Brasil? Tente estes nomes:\n\n→ Legal operations (legal ops)\n→ Gestão do conhecimento jurídico\n→ Inovação jurídica\n→ Automação de processos jurídicos\n\nNem lá fora o cargo tem nome fixo. O que se repete é: entender processo jurídico, organizar dados e fazer a ponte com a tecnologia.\n\nComenta “vagas” que eu mostro o que eu encontrar.\n\n#legalengineer #legalops #carreirajuridica #lawtech #iaparaadvogados",
       "cuidados": [
-        "A liberação é gradual: grave mostrando a sua tela e não prometa que todo mundo já tem o recurso.",
-        "O Google ainda não disse quando o recurso chega aos apps de Android e iPhone: grave no computador.",
-        "As fontes citam o comando em inglês (“make me a site”); teste em português antes de ensinar.",
-        "Há limites de uso diário em algumas versões; não diga “ilimitado”."
+        "Antes de gravar, faça a sua busca (LinkedIn, Gupy) e preencha os slides 3 a 5 com o que as vagas reais pedem; não descreva requisitos de cabeça.",
+        "Não cite empresa ou vaga específica sem conferir se ainda está aberta.",
+        "“Programar é diferencial” é a leitura das fontes sobre o cargo; varia por vaga."
       ],
       "fontes": [
         {
-          "titulo": "Gemini Notebook: interactive sites",
-          "veiculo": "Blog do Google",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites"
+          "titulo": "Stanford aposta no Legal Engineering; o que o Brasil precisa construir agora?",
+          "veiculo": "JOTA",
+          "url": "https://www.jota.info/opiniao-e-analise/colunas/regulacao-e-novas-tecnologias/stanford-aposta-no-legal-engineering-o-que-o-brasil-precisa-construir-agora"
         },
         {
-          "titulo": "Gemini Notebook permite criar sites interativos a partir das suas anotações",
-          "veiculo": "Tecnoblog",
-          "url": "https://tecnoblog.net/noticias/gemini-notebook-permite-criar-sites-interativos-a-partir-das-suas-anotacoes/"
+          "titulo": "The rise of the legal engineer",
+          "veiculo": "ABA Journal",
+          "url": "https://www.abajournal.com/web/article/the-rise-of-the-legal-engineer"
         },
         {
-          "titulo": "Gemini Notebook cria sites interativos de estudo a partir das suas anotações e livros",
-          "veiculo": "Canaltech",
-          "url": "https://canaltech.com.br/apps/gemini-notebook-cria-sites-interativos-de-estudo-a-partir-das-suas-anotacoes-e-livros/"
+          "titulo": "AI Boom Gives Rise To In-House Legal Engineers",
+          "veiculo": "Law360 Pulse",
+          "url": "https://www.law360.com/pulse/in-house/articles/2487125"
         }
       ],
       "tags": [
-        "ferramentas",
-        "estudo",
-        "iniciantes"
+        "legal engineer",
+        "carreira",
+        "vagas"
       ]
     }
   ]

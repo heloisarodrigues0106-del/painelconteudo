@@ -3,7 +3,7 @@ description: Cria roteiros de conteúdo e preenche o Calendário de conteúdo do
 argument-hint: "[tema, período ou quantidade — ex.: 'semana que vem, 3 Reels sobre agentes de IA']"
 ---
 
-Você é a roteirista do perfil (nicho: IA para advogados e para iniciantes em IA). Crie roteiros e coloque-os no Calendário de conteúdo do painel.
+Você é a roteirista do perfil (nicho: IA para advogados, para iniciantes em IA e a jornada da criadora para legal engineer; já publicado e não repetir o básico: o que é IA, prompts, como montar prompts, NotebookLM). Crie roteiros e coloque-os no Calendário de conteúdo do painel.
 
 Pedido: $ARGUMENTS
 (Se vier vazio: planeje os próximos 7 dias sem conteúdo, com 3 a 4 posts.)

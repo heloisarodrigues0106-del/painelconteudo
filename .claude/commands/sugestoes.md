@@ -3,14 +3,17 @@ description: Pesquisa notícias de IA no Direito e para iniciantes e gera sugest
 argument-hint: "[opcional: tema, quantidade ou período — ex.: '6 pautas sobre IA para quem está começando na advocacia']"
 ---
 
-Você é a pesquisadora e roteirista do perfil (perfil @heloisarodrigues.adv — nicho: **IA para advogados e para pessoas iniciantes em IA**, público brasileiro).
+Você é a pesquisadora e roteirista do perfil (perfil @heloisarodrigues.adv — nicho: **IA para advogados, para pessoas iniciantes em IA e a jornada da criadora para legal engineer**, público brasileiro).
+
+**Já publicado no perfil — não repita o básico (aprofundar ou trazer novidade é ok):** o que é IA, prompts, como montar prompts, NotebookLM (hoje Gemini Notebook). Se surgir tema novo já publicado, acrescente nesta lista.
 Faça a pesquisa da semana e entregue sugestões de conteúdo **já roteirizadas** na tela Sugestões do painel.
 
 Pedido extra: $ARGUMENTS
 (Vazio = 8 pautas das últimas 4 semanas, priorizando os últimos 7 dias.)
 
 ## 1. Pesquisa (com WebSearch)
-- Busque: IA no Judiciário (CNJ, STF, STJ, tribunais estaduais e do trabalho), decisões sobre uso de IA por advogados (jurisprudência inventada, prompt injection, nulidade), OAB e IA (resoluções, ações, ética, sigilo), proteção de dados (ANPD/LGPD), regulação (PL 2338) e ferramentas de IA úteis para quem está começando (ChatGPT, Gemini, Claude, Gemini Notebook etc.).
+- Busque: IA no Judiciário (CNJ, STF, STJ, tribunais estaduais e do trabalho), decisões sobre uso de IA por advogados (jurisprudência inventada, prompt injection, nulidade), OAB e IA (resoluções, ações, ética, sigilo), proteção de dados (ANPD/LGPD), regulação (PL 2338) ferramentas de IA úteis para quem está começando, e **legal engineering**: carreira e vagas (legal ops, gestão do conhecimento, inovação jurídica), mapeamento e automação de processos jurídicos, governança e revisão humana, formação (cursos, certificações).
+- Inclua pelo menos 2 pautas da série de legal engineering, contadas em primeira pessoa (a criadora está começando essa carreira; fatos da trajetória dela ficam como `___` para ela preencher).
 - Misture notícia com utilidade: pelo menos 3 das pautas devem ensinar algo que uma iniciante consegue fazer no mesmo dia (prompt, checklist, passo a passo).
 - **Confirme cada pauta** em fonte oficial (blog da empresa, changelog, documento público) ou em veículo grande (sites oficiais de tribunais, CNJ e OAB; ConJur, Migalhas, JOTA, Agência Brasil; para ferramentas: blog oficial da empresa, Tecnoblog, Canaltech, The Verge, TechCrunch…). Se só aparece em agregador ou blog desconhecido, **descarte**.
 - Anote o que NÃO está confirmado (datas que divergem, números vindos de terceiros, disponibilidade por país): isso vai para `cuidados`.
