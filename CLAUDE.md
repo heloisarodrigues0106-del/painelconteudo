@@ -13,7 +13,7 @@ Painel para o negócio de uma criadora de conteúdo (nicho: IA e produtividade),
 | `/calendario` | Calendário de conteúdo | Grade mensal + lista, preenchida pelo comando **`/roteiro`**, com gancho e ângulo |
 | `/tendencias` | Tendências | Notícias de IA de **12 fontes**, marcadas pelo potencial de gancho (1 a 5) |
 
-`/` redireciona para `/metricas`.
+`/` redireciona para `/metricas`. A rota extra `/artefato` junta as seis páginas num documento só, para publicar no app do Claude (ver "Versão publicada no app do Claude").
 
 ## Comandos
 
@@ -22,6 +22,7 @@ npm run dev          # servidor de desenvolvimento (http://localhost:3000)
 npm run build        # build de produção (também checa tipos)
 npm run lint         # ESLint
 npx tsc --noEmit     # só checagem de tipos (rápido; rode depois de editar JSON)
+npm run artefato     # gera artefato-dist/: versão estática de página única para o app do Claude
 ```
 
 ## Tecnologias
@@ -44,25 +45,30 @@ npx tsc --noEmit     # só checagem de tipos (rápido; rode depois de editar JSO
 
 ```
 src/
-  app/                    # uma pasta por rota; page.tsx é Server Component
-    layout.tsx            # <html class="dark">, injeta a cor da marca, barra lateral
+  app/
+    layout.tsx            # <html class="dark">, fontes, injeta a cor da marca
     globals.css           # tokens do tema (só escuro) + Tailwind
+    (painel)/             # grupo de rotas: as seis páginas + layout com barra lateral
+      layout.tsx          # barra lateral (navegação por rotas)
+      <rota>/page.tsx     # cada página é Server Component
+    artefato/page.tsx     # as seis páginas num documento só (navegação por #nome)
   components/
     ui/                   # componentes shadcn/ui (não colocar regra de negócio aqui)
-    layout/               # Sidebar, MobileHeader, PageHeader
+    layout/               # Sidebar, MobileHeader, PageHeader, PainelUnico
     <página>/             # componentes de cada página (client components interativos)
     plataforma-chip.tsx   # chip IG/TT/YT/IN/TH
   config/
     site.ts               # ★ @ do perfil, nome e COR DE DESTAQUE
     nav.ts                # itens do menu lateral
   data/*.json             # dados de cada página (hoje: dados de exemplo)
-  hooks/use-persisted-state.ts
+  hooks/use-persisted-state.ts, use-hash.ts
   lib/
     types.ts              # ★ tipos de TODOS os dados (contrato dos JSON)
     data.ts               # getters que as páginas usam para ler dados
     metricas.ts, ganchos.ts, legenda.ts, calendario.ts, plataformas.ts  # regras de negócio puras
     utils.ts              # cn(), formatação pt-BR de números e datas
 .claude/commands/roteiro.md  # o comando /roteiro que preenche o calendário
+scripts/artefato.mjs         # monta artefato-dist/ (npm run artefato)
 ```
 
 ## Personalização (placeholders)
@@ -109,6 +115,19 @@ Trocar só esse arquivo muda o painel inteiro: o layout raiz injeta `--brand` e 
 5. **Nada de `new Date()` na renderização.** O Next 16 recusa valores instáveis no prerender. Por isso: o mês inicial do calendário vem dos dados (próximo conteúdo não publicado); "hoje" só é calculado no navegador (`useSyncExternalStore` com snapshot `null` no servidor); o horário padrão do agendador é calculado no clique.
 6. **shadcn/ui escrito à mão.** A CLI do shadcn precisa de `ui.shadcn.com`, que estava bloqueado na rede do ambiente em que o projeto foi criado. Os arquivos de `src/components/ui/` reproduzem o código-fonte oficial (estilo new-york, Radix) e o `components.json` está configurado, então `npx shadcn@latest add <componente>` funciona normalmente onde houver acesso. Componentes atuais: badge, button, card, dialog, input, label, progress, select, separator, sheet, switch, table, tabs, textarea. (`badge` tem uma variante extra, `brand`.)
 
+## Versão publicada no app do Claude
+
+O painel também roda como **artefato** no app do Claude (claude.ai), para ver e usar sem rodar `npm run dev`. Artefato publicado: "Painel de Conteúdo" (privado da dona da conta até ela compartilhar).
+
+Como funciona, e por quê:
+
+1. **Página única com navegação por `#nome`.** No app, cada artefato é um documento só, numa moldura isolada, e só um `#nome` simples passa pela URL (não caminhos como `/metricas`). Por isso a rota `/artefato` renderiza as seis páginas (reaproveitando os mesmos `page.tsx`) dentro de `PainelUnico`, que mostra a página do `#nome` atual (`#metricas`, `#ganchos`, `#concorrentes`, `#agendador`, `#calendario`, `#tendencias`; sem hash = Métricas). A barra lateral tem `modo="hash"` nessa versão: links `<a href="#…">` em vez de `next/link`.
+2. **Exportação estática só para o artefato.** `EXPORTAR_ARTEFATO=1` liga no `next.config.ts`: `output: "export"`, `assetPrefix: "."` (caminhos relativos `./_next/…`) e desliga `cacheComponents`/`partialPrefetching`, que o Next 16 ainda não aceita com export. Sem a variável, o app normal não muda.
+3. **`_next/` vira `assets/`.** O servidor de artefatos reserva nomes que começam com `_`. O `scripts/artefato.mjs` copia só `chunks/` e `media/` para `artefato-dist/assets/static/`, reescreve `./_next/` → `./assets/` no HTML, JS e CSS, e falha se sobrar algum nome com `_`. Os manifestos do Pages Router (`_buildManifest` etc.) não são carregados pelo App Router e ficam de fora.
+4. **Limites na moldura do app:** o que se salva pela tela continua no `localStorage` (só naquele navegador, pode não existir; o código já trata); copiar para a área de transferência pode ser recusado (o botão trata o erro); links externos abrem fora do painel.
+
+Para atualizar o artefato depois de mudar o painel: `npm run artefato` e publicar de novo **todos** os arquivos de `artefato-dist/` no mesmo artefato (os nomes dos chunks mudam a cada build; use o modo que substitui os arquivos antigos). `artefato-dist/` está no `.gitignore`.
+
 ## Regras de negócio
 
 - **Bombou** (`lib/metricas.ts`): um Reel bombou quando teve **≥ 2×** (`FATOR_BOMBOU`) a média de views por Reel das 4 semanas anteriores (`mediaViewsPorReel4Semanas` em `metricas.json`).
@@ -144,7 +163,7 @@ Integrações pendentes, e onde cada uma entra:
 
 ## Convenções para quem for editar
 
-- Nova página: crie `src/app/<rota>/page.tsx` (com `export const metadata = { title }`), use `<PageHeader>`, e adicione o item em `src/config/nav.ts`.
+- Nova página: crie `src/app/(painel)/<rota>/page.tsx` (com `export const metadata = { title }`), use `<PageHeader>`, adicione o item em `src/config/nav.ts` **e** a página no objeto `paginas` de `src/app/artefato/page.tsx` (a chave é o #nome, igual à rota sem a barra).
 - Novo dado: tipo em `lib/types.ts` → JSON em `src/data/` → getter em `lib/data.ts`.
 - Regra de negócio vai em `lib/` como função pura, não dentro do componente.
 - Cores só por tokens (`bg-brand-soft`, `text-muted-foreground`…); números com `formatCompact`/`formatNumber`; datas com `formatDate` (datas nos dados são sempre ISO `AAAA-MM-DD`).

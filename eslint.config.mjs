@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Versão estática gerada por `npm run artefato`:
+    "artefato-dist/**",
   ]),
 ]);
 

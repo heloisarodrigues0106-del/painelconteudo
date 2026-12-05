@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# versão estática para o app do Claude (npm run artefato)
+/artefato-dist/

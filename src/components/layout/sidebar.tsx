@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { useState } from "react";
 
+import { useHash } from "@/hooks/use-hash";
+
 import { NAV } from "@/config/nav";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -29,16 +31,29 @@ function Perfil() {
   );
 }
 
-function Navegacao({ onNavigate }: { onNavigate?: () => void }) {
+/**
+ * "rotas": cada página é uma URL (/metricas…) — o app normal.
+ * "hash": todas as páginas num documento só, trocadas por #metricas… —
+ * a versão publicada como artefato no app do Claude (ver CLAUDE.md).
+ */
+export type ModoNavegacao = "rotas" | "hash";
+
+/** Página inicial: Métricas (é o que se olha primeiro na semana). */
+export const PAGINA_INICIAL = "metricas";
+
+function Navegacao({ onNavigate, modo }: { onNavigate?: () => void; modo: ModoNavegacao }) {
   const pathname = usePathname();
+  const hash = useHash(PAGINA_INICIAL);
   return (
     <nav aria-label="Páginas do painel" className="flex flex-col gap-1 px-2">
       {NAV.map(({ href, titulo, icon: Icon }) => {
-        const ativo = pathname === href || pathname.startsWith(href + "/");
+        const ativo =
+          modo === "hash" ? hash === href.slice(1) : pathname === href || pathname.startsWith(href + "/");
+        const Comp = modo === "hash" ? "a" : Link;
         return (
-          <Link
+          <Comp
             key={href}
-            href={href}
+            href={modo === "hash" ? `#${href.slice(1)}` : href}
             onClick={onNavigate}
             aria-current={ativo ? "page" : undefined}
             className={cn(
@@ -51,7 +66,7 @@ function Navegacao({ onNavigate }: { onNavigate?: () => void }) {
             {ativo && <span aria-hidden className="bg-primary absolute inset-y-1.5 left-0 w-1 rounded-r-full" />}
             <Icon className={cn("size-4 shrink-0", ativo && "text-brand")} />
             <span className="truncate">{titulo}</span>
-          </Link>
+          </Comp>
         );
       })}
     </nav>
@@ -68,19 +83,19 @@ function Rodape() {
 }
 
 /** Barra lateral fixa no desktop. */
-export function Sidebar() {
+export function Sidebar({ modo = "rotas" }: { modo?: ModoNavegacao }) {
   return (
     <aside className="bg-sidebar border-sidebar-border sticky top-0 hidden h-svh w-64 shrink-0 flex-col border-r lg:flex">
       <Perfil />
       <div className="border-sidebar-border mx-3 mb-3 border-t" />
-      <Navegacao />
+      <Navegacao modo={modo} />
       <Rodape />
     </aside>
   );
 }
 
 /** Topo com botão de menu no celular/tablet. */
-export function MobileHeader() {
+export function MobileHeader({ modo = "rotas" }: { modo?: ModoNavegacao }) {
   const [aberto, setAberto] = useState(false);
   return (
     <header className="bg-sidebar/95 border-sidebar-border sticky top-0 z-40 flex h-14 items-center gap-3 border-b px-4 backdrop-blur lg:hidden">
@@ -94,7 +109,7 @@ export function MobileHeader() {
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <Perfil />
           <div className="border-sidebar-border mx-3 mb-3 border-t" />
-          <Navegacao onNavigate={() => setAberto(false)} />
+          <Navegacao modo={modo} onNavigate={() => setAberto(false)} />
           <Rodape />
         </SheetContent>
       </Sheet>

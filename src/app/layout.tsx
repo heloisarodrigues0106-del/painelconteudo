@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { siteConfig } from "@/config/site";
-import { MobileHeader, Sidebar } from "@/components/layout/sidebar";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -27,15 +26,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`dark ${geistSans.variable} ${geistMono.variable} antialiased`}
       style={brand}
     >
-      <body className="font-sans">
-        <div className="flex min-h-svh">
-          <Sidebar />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <MobileHeader />
-            <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">{children}</main>
-          </div>
-        </div>
-      </body>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

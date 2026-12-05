@@ -26,9 +26,13 @@ function BotaoCopiar({ texto }: { texto: string }) {
       variant="ghost"
       size="sm"
       onClick={async () => {
-        await navigator.clipboard.writeText(texto);
-        setCopiado(true);
-        setTimeout(() => setCopiado(false), 1500);
+        try {
+          await navigator.clipboard.writeText(texto);
+          setCopiado(true);
+          setTimeout(() => setCopiado(false), 1500);
+        } catch {
+          // navegador/moldura recusou a área de transferência: não faz nada
+        }
       }}
     >
       {copiado ? <Check className="text-success" /> : <Copy />}
