@@ -1,0 +1,34 @@
+[
+  {
+    "id": "p01",
+    "titulo": "Para de pedir pra IA \"melhorar o texto\"",
+    "legenda": "Para de pedir pra IA \"melhorar o texto\". Faz isso aqui no lugar 👇\n\nDê contexto, exemplo e critério — e a resposta muda de nível.\n\nSalva pra testar no próximo texto.\n\n#inteligenciaartificial #prompts #produtividade",
+    "plataformas": ["instagram", "tiktok", "threads"],
+    "dataHora": "2026-11-26T18:30",
+    "status": "publicado"
+  },
+  {
+    "id": "p02",
+    "titulo": "Testei o novo modo agente — vale a pena?",
+    "legenda": "Testei o novo modo agente por 7 dias. Aqui vai o que ninguém te conta 👇\n\n#ia #ferramentas #criadordeconteudo",
+    "plataformas": ["instagram", "youtube"],
+    "dataHora": "2026-12-07T12:00",
+    "status": "agendado"
+  },
+  {
+    "id": "p03",
+    "titulo": "3 automações para quem trabalha sozinha",
+    "legenda": "3 automações que me devolveram 5 horas por semana. A segunda é a mais simples 👇\n\n#automação #empreendedorismo #ia",
+    "plataformas": ["instagram", "linkedin", "tiktok"],
+    "dataHora": "2026-12-09T19:00",
+    "status": "agendado"
+  },
+  {
+    "id": "p04",
+    "titulo": "Bastidores do meu setup de gravação",
+    "legenda": "",
+    "plataformas": ["instagram"],
+    "dataHora": "2026-12-11T09:00",
+    "status": "rascunho"
+  }
+]

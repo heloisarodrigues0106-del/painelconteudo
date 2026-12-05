@@ -1,0 +1,26 @@
+{
+  "coletadoEm": "2026-11-30T07:00",
+  "semana": { "inicio": "2026-11-23", "fim": "2026-11-29" },
+  "criadores": [
+    { "handle": "@lia.automatiza", "nome": "Lia", "nicho": "Automação e IA", "seguidores": 482000, "mediaViews": 310000 },
+    { "handle": "@prompt.da.vez", "nome": "Prompt da Vez", "nicho": "Prompts e ferramentas", "seguidores": 915000, "mediaViews": 640000 },
+    { "handle": "@caio.ia", "nome": "Caio", "nicho": "Notícias de IA", "seguidores": 228000, "mediaViews": 145000 },
+    { "handle": "@bia.edita", "nome": "Bia", "nicho": "Edição de vídeo", "seguidores": 356000, "mediaViews": 205000 },
+    { "handle": "@marina.negocios", "nome": "Marina", "nicho": "Negócios e IA", "seguidores": 174000, "mediaViews": 92000 },
+    { "handle": "@dev.sincero", "nome": "Dev Sincero", "nicho": "Tech sem filtro", "seguidores": 603000, "mediaViews": 380000 }
+  ],
+  "reels": [
+    { "id": "c01", "criador": "@prompt.da.vez", "gancho": "Esse prompt de 1 linha faz a IA escrever igual você.", "formato": "Tela + voz", "views": 2950000, "curtidas": 211000, "comentarios": 4300, "publicadoEm": "2026-11-24", "url": "https://tiktok.com/@exemplo/video/c01" },
+    { "id": "c02", "criador": "@lia.automatiza", "gancho": "Automatizei minha caixa de e-mail e ganhei 6 horas por semana.", "formato": "Talking head + tela", "views": 1420000, "curtidas": 98000, "comentarios": 2100, "publicadoEm": "2026-11-25", "url": "https://instagram.com/reel/c02" },
+    { "id": "c03", "criador": "@caio.ia", "gancho": "A notícia de IA dessa semana que vai afetar seu emprego (e ninguém explicou direito).", "formato": "Green screen", "views": 1180000, "curtidas": 76000, "comentarios": 5900, "publicadoEm": "2026-11-26", "url": "https://instagram.com/reel/c03" },
+    { "id": "c04", "criador": "@dev.sincero", "gancho": "Programador sênior reage a código gerado por IA.", "formato": "React", "views": 1050000, "curtidas": 88000, "comentarios": 3700, "publicadoEm": "2026-11-23", "url": "https://youtube.com/shorts/c04" },
+    { "id": "c05", "criador": "@bia.edita", "gancho": "Antes e depois: o mesmo vídeo editado por mim e por uma IA.", "formato": "Comparação lado a lado", "views": 890000, "curtidas": 64000, "comentarios": 2800, "publicadoEm": "2026-11-27", "url": "https://instagram.com/reel/c05" },
+    { "id": "c06", "criador": "@marina.negocios", "gancho": "Quanto eu cobro por uma consultoria de IA (com números reais).", "formato": "Talking head", "views": 610000, "curtidas": 31000, "comentarios": 1900, "publicadoEm": "2026-11-28", "url": "https://instagram.com/reel/c06" },
+    { "id": "c07", "criador": "@prompt.da.vez", "gancho": "5 sites de IA gratuitos que parecem ilegais de tão bons.", "formato": "Lista com tela", "views": 720000, "curtidas": 52000, "comentarios": 1200, "publicadoEm": "2026-11-27", "url": "https://tiktok.com/@exemplo/video/c07" },
+    { "id": "c08", "criador": "@lia.automatiza", "gancho": "Montei um funcionário de IA que responde meus clientes no WhatsApp.", "formato": "Tutorial", "views": 405000, "curtidas": 27000, "comentarios": 880, "publicadoEm": "2026-11-29", "url": "https://instagram.com/reel/c08" },
+    { "id": "c09", "criador": "@dev.sincero", "gancho": "Por que eu parei de usar IA pra programar (por uma semana).", "formato": "Talking head", "views": 340000, "curtidas": 22000, "comentarios": 2600, "publicadoEm": "2026-11-28", "url": "https://youtube.com/shorts/c09" },
+    { "id": "c10", "criador": "@caio.ia", "gancho": "3 anúncios de IA da semana em 60 segundos.", "formato": "Resumo rápido", "views": 198000, "curtidas": 11000, "comentarios": 410, "publicadoEm": "2026-11-29", "url": "https://instagram.com/reel/c10" },
+    { "id": "c11", "criador": "@bia.edita", "gancho": "O atalho de edição que ninguém te ensinou.", "formato": "Tela + voz", "views": 260000, "curtidas": 19000, "comentarios": 530, "publicadoEm": "2026-11-24", "url": "https://instagram.com/reel/c11" },
+    { "id": "c12", "criador": "@marina.negocios", "gancho": "Perdi um cliente por usar IA errado. Aprenda com o meu erro.", "formato": "Storytime", "views": 285000, "curtidas": 17000, "comentarios": 1300, "publicadoEm": "2026-11-25", "url": "https://instagram.com/reel/c12" }
+  ]
+}

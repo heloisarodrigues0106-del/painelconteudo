@@ -1,0 +1,151 @@
+@AGENTS.md
+
+# Painel de Conteúdo — guia do projeto
+
+Painel para o negócio de uma criadora de conteúdo (nicho: IA e produtividade), com seis páginas:
+
+| Rota | Página | O que faz |
+|---|---|---|
+| `/ganchos` | Banco de ganchos | Ganchos virais salvos, com a transcrição original e um **modelo** reutilizável com `[VARIÁVEIS]` |
+| `/metricas` | Métricas | Views, salvamentos e novos seguidores da semana vs. anterior; Reels que **bombaram** |
+| `/concorrentes` | Concorrentes | Melhores Reels dos criadores acompanhados, coletados toda semana, ordenados por **fator outlier** |
+| `/agendador` | Agendador | Agenda um post em várias plataformas com um clique; a legenda é **gerada sozinha** e adaptada a cada rede |
+| `/calendario` | Calendário de conteúdo | Grade mensal + lista, preenchida pelo comando **`/roteiro`**, com gancho e ângulo |
+| `/tendencias` | Tendências | Notícias de IA de **12 fontes**, marcadas pelo potencial de gancho (1 a 5) |
+
+`/` redireciona para `/metricas`.
+
+## Comandos
+
+```bash
+npm run dev          # servidor de desenvolvimento (http://localhost:3000)
+npm run build        # build de produção (também checa tipos)
+npm run lint         # ESLint
+npx tsc --noEmit     # só checagem de tipos (rápido; rode depois de editar JSON)
+```
+
+## Tecnologias
+
+| Tecnologia | Versão | Para quê |
+|---|---|---|
+| Next.js (App Router, Turbopack) | 16.5 | Framework. **Leia `AGENTS.md`:** esta versão tem mudanças de API; consulte `node_modules/next/dist/docs/` antes de usar recursos novos |
+| React | 19.3 | UI |
+| TypeScript | 5 | Tipagem (modo `strict`) |
+| Tailwind CSS | 4.3 | Estilo. Configuração **no CSS** (`src/app/globals.css`, `@theme inline`), não existe `tailwind.config` |
+| shadcn/ui (estilo new-york, base Radix) | — | Componentes em `src/components/ui/` |
+| radix-ui | 1.8 | Primitivos acessíveis por trás dos componentes shadcn (pacote unificado `radix-ui`) |
+| Recharts | 3.11 | Gráfico da página de Métricas |
+| lucide-react | 1.x | Ícones |
+| tw-animate-css | 1.4 | Animações de abrir/fechar (dialog, sheet, select) |
+| class-variance-authority, clsx, tailwind-merge | — | Variantes e `cn()` dos componentes |
+| Geist / Geist Mono (`next/font/google`) | — | Tipografia |
+
+## Estrutura
+
+```
+src/
+  app/                    # uma pasta por rota; page.tsx é Server Component
+    layout.tsx            # <html class="dark">, injeta a cor da marca, barra lateral
+    globals.css           # tokens do tema (só escuro) + Tailwind
+  components/
+    ui/                   # componentes shadcn/ui (não colocar regra de negócio aqui)
+    layout/               # Sidebar, MobileHeader, PageHeader
+    <página>/             # componentes de cada página (client components interativos)
+    plataforma-chip.tsx   # chip IG/TT/YT/IN/TH
+  config/
+    site.ts               # ★ @ do perfil, nome e COR DE DESTAQUE
+    nav.ts                # itens do menu lateral
+  data/*.json             # dados de cada página (hoje: dados de exemplo)
+  hooks/use-persisted-state.ts
+  lib/
+    types.ts              # ★ tipos de TODOS os dados (contrato dos JSON)
+    data.ts               # getters que as páginas usam para ler dados
+    metricas.ts, ganchos.ts, legenda.ts, calendario.ts, plataformas.ts  # regras de negócio puras
+    utils.ts              # cn(), formatação pt-BR de números e datas
+.claude/commands/roteiro.md  # o comando /roteiro que preenche o calendário
+```
+
+## Personalização (placeholders)
+
+O pedido original veio com `[SUA COR]` e `[SEU @]` sem preencher. Decisão: usar valores provisórios **centralizados em um único arquivo**, `src/config/site.ts`:
+
+- `handle: "@seuarroba"` → aparece no topo da barra lateral (e a inicial vira o avatar).
+- `displayName: "Seu Nome"`.
+- `accent: "#ff4f8b"` (rosa vibrante) → cor de destaque provisória.
+- `accentForeground: "#160a0f"` → texto sobre a cor de destaque. Para cores claras/vibrantes use quase-preto; para cores escuras use branco. Mantenha contraste ≥ 4.5:1.
+
+Trocar só esse arquivo muda o painel inteiro: o layout raiz injeta `--brand` e `--brand-foreground` como variáveis CSS no `<html>`, e todo o resto deriva delas.
+
+## Decisões de design
+
+1. **Só modo escuro, sem alternador.** Foi o pedido; `<html class="dark">` fixo e `color-scheme: dark`. Os tokens estão direto em `:root` (não há tema claro para manter). Paleta base: cinzas neutros do shadcn (base color `neutral`) em `oklch`.
+2. **Uma cor de destaque, derivada por `color-mix`.** Tokens em `globals.css`:
+   - `--brand` / `bg-brand`, `text-brand` — a cor pura (item ativo, botões primários, linha do gráfico, foco).
+   - `--brand-soft` / `bg-brand-soft` — 14% da cor, para fundos de destaque.
+   - `--brand-border` / `border-brand-border` — 40%, para bordas de destaque.
+   - `--primary` e `--ring` apontam para `--brand`, então todo componente shadcn já usa a cor.
+   - Use esses tokens; **não** escreva hex da marca em componentes.
+3. **Cores de status reservadas:** `--success` (verde) e `--destructive` (vermelho) só para estado (subiu/caiu, publicado/erro), sempre com ícone + texto, nunca só cor. `--warning` é usado no selo "Dados de exemplo".
+4. **Barra lateral própria em vez do bloco `sidebar` do shadcn.** O bloco oficial é grande (provider, cookies, atalhos) para seis links. A nossa (`components/layout/sidebar.tsx`) tem: perfil com o @ no topo, navegação com item ativo marcado por barra na cor da marca + `aria-current`, e no celular vira um `Sheet` aberto por um botão no topo.
+5. **Gráficos** (página de Métricas), seguindo boas práticas de dataviz:
+   - Uma métrica por vez (abas Views / Salvamentos / Novos seguidores) — **nunca dois eixos Y**.
+   - "Esta semana" na cor da marca (linha 2px + área suave); "semana anterior" em cinza tracejado. A diferença não depende só da cor (tracejado) e há legenda visível.
+   - Grade e eixos discretos, números em pt-BR compacto ("120 mil"), tooltip com os dois valores e as datas.
+   - Os indicadores do topo são cartões de número (não gráficos), com variação % e ícone de seta.
+   - Calendário: as etapas do funil (ideia → publicado) usam uma **rampa de uma só cor** (a da marca, de 12% a 100%), porque são ordenadas; o nome da etapa sempre aparece junto.
+   - Tendências: potencial de gancho em medidor de 5 segmentos + "4/5 · Alto" em texto.
+6. **Plataformas por sigla (IG, TT, YT, IN, TH), sem logos.** O lucide-react 1.x removeu ícones de marcas, e siglas mantêm o visual neutro. Metadados e limites de legenda em `lib/plataformas.ts`.
+7. **Idioma e formatos:** interface 100% em pt-BR, `lang="pt-BR"`, `Intl` com locale `pt-BR`. Nomes de variáveis, tipos e arquivos de domínio também em português (`Gancho`, `EntradaCalendario`, `getMetricas`) para casar com a linguagem do negócio; código de infraestrutura (componentes shadcn, `cn`) fica em inglês, como vem da origem.
+
+## Decisões de arquitetura e dados
+
+1. **Dados em JSON local (`src/data/*.json`) + tipos em `src/lib/types.ts`.** Ainda não há integrações nem banco. JSON é fácil de editar à mão, por comandos do Claude Code (como o `/roteiro`) e por scripts de coleta futuros. Os JSON são importados estaticamente: em `npm run dev` a página atualiza ao salvar; em produção é preciso rebuild.
+2. **Páginas leem dados só por `src/lib/data.ts`.** Para trocar JSON por API/banco, mude os getters e mantenha as assinaturas; as páginas não mudam.
+3. **Páginas são Server Components; a interatividade fica em client components** dentro de `components/<página>/` (filtros, busca, formulários, gráfico).
+4. **O que a usuária cria pela interface fica no `localStorage`** (hook `usePersistedState`, com `useSyncExternalStore`):
+   - `painel:ganchos-extras` — ganchos salvos pelo diálogo, pela página de Concorrentes ou de Tendências (os três escrevem na mesma chave, então aparecem juntos no Banco de ganchos).
+   - `painel:posts-extras` — posts agendados pelo Agendador.
+   - Só os **acréscimos** vão para o `localStorage`; os dados-base continuam vindo do JSON. Assim um cache velho no navegador nunca esconde o que o `/roteiro` ou uma coleta escreveu.
+5. **Nada de `new Date()` na renderização.** O Next 16 recusa valores instáveis no prerender. Por isso: o mês inicial do calendário vem dos dados (próximo conteúdo não publicado); "hoje" só é calculado no navegador (`useSyncExternalStore` com snapshot `null` no servidor); o horário padrão do agendador é calculado no clique.
+6. **shadcn/ui escrito à mão.** A CLI do shadcn precisa de `ui.shadcn.com`, que estava bloqueado na rede do ambiente em que o projeto foi criado. Os arquivos de `src/components/ui/` reproduzem o código-fonte oficial (estilo new-york, Radix) e o `components.json` está configurado, então `npx shadcn@latest add <componente>` funciona normalmente onde houver acesso. Componentes atuais: badge, button, card, dialog, input, label, progress, select, separator, sheet, switch, table, tabs, textarea. (`badge` tem uma variante extra, `brand`.)
+
+## Regras de negócio
+
+- **Bombou** (`lib/metricas.ts`): um Reel bombou quando teve **≥ 2×** (`FATOR_BOMBOU`) a média de views por Reel das 4 semanas anteriores (`mediaViewsPorReel4Semanas` em `metricas.json`).
+- **Semana** (Métricas): `metricas.json.dias` tem 14 dias em ordem: os 7 primeiros são a semana anterior, os 7 últimos a semana atual (segunda a domingo).
+- **Fator outlier** (Concorrentes): views do Reel ÷ média de views **do próprio criador**. ≥ 2× ganha selo. Por padrão a lista ordena por fator, não por views absolutas, porque isso mostra o gancho que funcionou além do tamanho da audiência.
+- **Coleta de concorrentes:** semanal, toda segunda (`coletadoEm`), cobrindo a semana anterior (`semana.inicio`–`semana.fim`).
+- **Potencial de gancho** (Tendências): nota de 1 a 5, com `motivo` e `ganchoSugerido`. A lista ordena por potencial e depois por data.
+- **Modelo de gancho:** texto com `[VARIÁVEIS EM MAIÚSCULAS]` entre colchetes; a interface destaca cada variável. `rascunhoDeModelo()` (`lib/ganchos.ts`) faz uma primeira versão trocando números e @menções; o resto é ajuste manual.
+- **Legenda gerada sozinha** (`lib/legenda.ts`): gerador **local e determinístico**, sem IA, sem custo: gancho → corpo pelo ângulo → CTA pelo tom (direto/divertido/educativo) → hashtags por palavra-chave. Ao puxar um conteúdo do calendário, a legenda é gerada automaticamente. `adaptarLegenda()` respeita o limite de caracteres e de hashtags de cada plataforma (YouTube Shorts usa só a 1ª linha).
+- **Um clique, várias plataformas:** o Agendador cria **um** post com a lista de plataformas marcadas.
+
+## O comando `/roteiro`
+
+Fica em `.claude/commands/roteiro.md`. Ele lê o calendário, o banco de ganchos, as tendências e as métricas, escreve roteiros e **acrescenta** entradas em `src/data/calendario.json` com `origem: "/roteiro"` e `status: "roteirizado"`, somando 1 aos `usos` dos ganchos usados. O calendário mostra quantas entradas vieram do `/roteiro` e marca cada uma com um selo.
+
+Ao editar qualquer JSON, siga `src/lib/types.ts` e rode `npx tsc --noEmit`.
+
+## Dados de exemplo e integrações futuras
+
+Todos os números, criadores (`@lia.automatiza` etc.) e manchetes são **fictícios**, e a barra lateral mostra um selo "Dados de exemplo". As 12 fontes de Tendências são veículos reais de IA/tecnologia, mas as manchetes e resumos são inventados e os links apontam só para a página principal de cada fonte. Remova o selo (`Rodape` em `sidebar.tsx`) quando os dados forem reais.
+
+Integrações pendentes, e onde cada uma entra:
+
+| Recurso | Ponto de troca |
+|---|---|
+| Métricas reais (API do Instagram/Meta) | script/rota que grava `metricas.json`, ou `getMetricas()` buscando da API |
+| Coleta semanal de concorrentes | tarefa agendada às segundas que grava `concorrentes.json` |
+| Transcrição automática do gancho a partir do link | botão no `NovoGanchoDialog` → rota `/api/transcrever` |
+| Legenda e modelo de gancho com IA (ex.: API do Claude) | trocar `gerarLegenda` / `rascunhoDeModelo` por chamada a uma rota `/api/...`, **mantendo a assinatura**; a chave da API fica só no servidor (`.env.local`, nunca no client) |
+| Publicação real nas plataformas | `agendar()` em `components/agendador/agendador.tsx` → rota que chama as APIs de cada rede |
+| Notícias das 12 fontes (RSS) + nota de potencial | tarefa diária que lê os feeds, dá a nota e grava `tendencias.json` |
+| Persistência entre dispositivos | trocar `usePersistedState` e os JSON por um banco |
+
+## Convenções para quem for editar
+
+- Nova página: crie `src/app/<rota>/page.tsx` (com `export const metadata = { title }`), use `<PageHeader>`, e adicione o item em `src/config/nav.ts`.
+- Novo dado: tipo em `lib/types.ts` → JSON em `src/data/` → getter em `lib/data.ts`.
+- Regra de negócio vai em `lib/` como função pura, não dentro do componente.
+- Cores só por tokens (`bg-brand-soft`, `text-muted-foreground`…); números com `formatCompact`/`formatNumber`; datas com `formatDate` (datas nos dados são sempre ISO `AAAA-MM-DD`).
+- Ícone de status ou de variação sempre acompanhado de texto.
