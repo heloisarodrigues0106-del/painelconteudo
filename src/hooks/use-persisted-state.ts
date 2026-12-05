@@ -4,7 +4,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 /**
  * Estado salvo no localStorage do navegador.
- * Usado SÓ para o que você cria pela interface (ganchos novos, posts agendados).
+ * Usado SÓ para o que você cria pela interface (posts agendados, sugestões mandadas ao calendário).
  * Os dados-base continuam vindo de src/data/*.json, assim atualizações feitas
  * pelo /roteiro ou pela coleta semanal nunca ficam escondidas por um cache velho.
  */

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Search } from "lucide-react";
 
-import { getCalendario, getGanchos, getSugestoes } from "@/lib/data";
+import { getCalendario, getSugestoes } from "@/lib/data";
 import { formatDate } from "@/lib/utils";
 import { PageHeader } from "@/components/layout/page-header";
 import { PainelSugestoes } from "@/components/sugestoes/painel-sugestoes";
@@ -11,7 +11,6 @@ export const metadata: Metadata = { title: "Sugestões de conteúdo" };
 
 export default function SugestoesPage() {
   const dados = getSugestoes();
-  const modelos = Object.fromEntries(getGanchos().map((g) => [g.id, g.modelo]));
   return (
     <>
       <PageHeader
@@ -26,7 +25,7 @@ export default function SugestoesPage() {
           <Search /> Pesquisa de {formatDate(dados.pesquisadoEm, { day: "2-digit", month: "2-digit", year: "numeric" })}
         </Badge>
       </PageHeader>
-      <PainelSugestoes dados={dados} calendario={getCalendario()} modelos={modelos} />
+      <PainelSugestoes dados={dados} calendario={getCalendario()} />
     </>
   );
 }

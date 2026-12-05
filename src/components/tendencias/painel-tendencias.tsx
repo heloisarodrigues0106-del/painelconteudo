@@ -1,12 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { BookmarkPlus, Check, ExternalLink, Lightbulb } from "lucide-react";
+import { ExternalLink, Lightbulb } from "lucide-react";
 
-import type { Gancho, Noticia, Tendencias } from "@/lib/types";
-import { rascunhoDeModelo } from "@/lib/ganchos";
+import type { Tendencias } from "@/lib/types";
 import { cn, formatDate } from "@/lib/utils";
-import { usePersistedState } from "@/hooks/use-persisted-state";
 import { PotencialGancho as Potencial } from "@/components/potencial-gancho";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,11 +12,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const SEM_EXTRAS: Gancho[] = [];
 export function PainelTendencias({ dados }: { dados: Tendencias }) {
   const [minimo, setMinimo] = useState("1");
   const [fonte, setFonte] = useState("todas");
-  const [extras, setExtras] = usePersistedState<Gancho[]>("painel:ganchos-extras", SEM_EXTRAS);
 
   const fontes = useMemo(() => Object.fromEntries(dados.fontes.map((f) => [f.id, f])), [dados.fontes]);
 
@@ -30,22 +26,6 @@ export function PainelTendencias({ dados }: { dados: Tendencias }) {
         .sort((a, b) => b.potencialGancho - a.potencialGancho || b.publicadoEm.localeCompare(a.publicadoEm)),
     [dados.noticias, minimo, fonte],
   );
-
-  const salvo = (id: string) => extras.some((g) => g.id === `tend-${id}`);
-  const salvar = (n: Noticia) =>
-    setExtras((prev) => [
-      {
-        id: `tend-${n.id}`,
-        transcricao: n.ganchoSugerido,
-        modelo: rascunhoDeModelo(n.ganchoSugerido),
-        categoria: "medo de perder",
-        origem: { criador: fontes[n.fonteId]?.nome ?? n.fonteId, plataforma: "threads", url: n.url, views: 0 },
-        salvoEm: new Date().toISOString().slice(0, 10),
-        usos: 0,
-        tags: ["tendência", ...n.tags],
-      },
-      ...prev,
-    ]);
 
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_280px]">
@@ -111,17 +91,11 @@ export function PainelTendencias({ dados }: { dados: Tendencias }) {
                     #{t}
                   </Badge>
                 ))}
-                <div className="ml-auto flex gap-1">
-                  <Button variant="ghost" size="icon-sm" asChild>
-                    <a href={n.url} target="_blank" rel="noreferrer" aria-label="Abrir fonte">
-                      <ExternalLink />
-                    </a>
-                  </Button>
-                  <Button variant="outline" size="sm" disabled={salvo(n.id)} onClick={() => salvar(n)}>
-                    {salvo(n.id) ? <Check className="text-success" /> : <BookmarkPlus />}
-                    {salvo(n.id) ? "No banco" : "Salvar gancho"}
-                  </Button>
-                </div>
+                <Button variant="ghost" size="icon-sm" className="ml-auto" asChild>
+                  <a href={n.url} target="_blank" rel="noreferrer" aria-label="Abrir fonte">
+                    <ExternalLink />
+                  </a>
+                </Button>
               </div>
             </CardContent>
           </Card>

@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: { default: siteConfig.name, template: `%s · ${siteConfig.handle}` },
-  description: "Painel de conteúdo: ganchos, métricas, concorrentes, agendador, calendário e tendências.",
+  description: "Painel de conteúdo: sugestões, métricas, agendador, calendário e tendências.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

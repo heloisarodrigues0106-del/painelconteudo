@@ -7,35 +7,6 @@
 
 export type Plataforma = "instagram" | "tiktok" | "youtube" | "linkedin" | "threads";
 
-// ---------- Banco de ganchos ----------
-export type CategoriaGancho =
-  | "curiosidade"
-  | "contraintuitivo"
-  | "lista"
-  | "história"
-  | "autoridade"
-  | "medo de perder"
-  | "desafio";
-
-export interface Gancho {
-  id: string;
-  /** Transcrição literal do gancho, como foi falado no vídeo original */
-  transcricao: string;
-  /** Versão reutilizável, com [VARIÁVEIS] entre colchetes */
-  modelo: string;
-  categoria: CategoriaGancho;
-  origem: {
-    criador: string;
-    plataforma: Plataforma;
-    url: string;
-    views: number;
-  };
-  salvoEm: string;
-  /** Quantas vezes você já usou esse modelo */
-  usos: number;
-  tags: string[];
-}
-
 // ---------- Métricas ----------
 export interface DiaMetrica {
   data: string;
@@ -64,35 +35,6 @@ export interface Metricas {
   dias: DiaMetrica[];
   /** Reels publicados na semana atual */
   reels: ReelMetrica[];
-}
-
-// ---------- Concorrentes ----------
-export interface Criador {
-  handle: string;
-  nome: string;
-  nicho: string;
-  seguidores: number;
-  /** Média de views por Reel do criador (base do "fator outlier") */
-  mediaViews: number;
-}
-
-export interface ReelConcorrente {
-  id: string;
-  criador: string;
-  gancho: string;
-  formato: string;
-  views: number;
-  curtidas: number;
-  comentarios: number;
-  publicadoEm: string;
-  url: string;
-}
-
-export interface Concorrentes {
-  coletadoEm: string;
-  semana: { inicio: string; fim: string };
-  criadores: Criador[];
-  reels: ReelConcorrente[];
 }
 
 // ---------- Agendador ----------
@@ -192,8 +134,6 @@ export interface Sugestao {
   cuidados: string[];
   fontes: FonteSugestao[];
   tags: string[];
-  /** id do modelo do Banco de ganchos usado como base, se houver */
-  ganchoBaseId?: string;
 }
 
 export interface Sugestoes {

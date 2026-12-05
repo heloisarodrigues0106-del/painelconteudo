@@ -16,7 +16,6 @@ Pedido extra: $ARGUMENTS
 - Prefira pautas com utilidade prática para quem cria conteúdo ou empreende no Brasil. Diga quando algo não está disponível no Brasil.
 
 ## 2. Leia antes de escrever
-- `src/data/ganchos.json`: use os `modelo` como base dos ganchos e registre o id usado em `ganchoBaseId`.
 - `src/data/calendario.json`: evite datas já ocupadas e temas repetidos.
 - `src/data/metricas.json`: repita os formatos que bombaram (views ≥ 2× `mediaViewsPorReel4Semanas`).
 

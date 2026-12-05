@@ -10,12 +10,11 @@ Pedido: $ARGUMENTS
 
 ## Antes de escrever, leia
 1. `src/data/calendario.json` — o que já está planejado (não repita datas ocupadas nem temas recentes).
-2. `src/data/ganchos.json` — use os campos `modelo` como base dos ganchos; prefira os com mais `origem.views` e menos `usos`.
-3. `src/data/tendencias.json` — prefira notícias com `potencialGancho` 4 ou 5 dos últimos 7 dias.
-4. `src/data/metricas.json` — os Reels com views ≥ 2× `mediaViewsPorReel4Semanas` mostram o que funciona; repita o formato, não o assunto.
+2. `src/data/tendencias.json` — prefira notícias com `potencialGancho` 4 ou 5 dos últimos 7 dias.
+3. `src/data/metricas.json` — os Reels com views ≥ 2× `mediaViewsPorReel4Semanas` mostram o que funciona; repita o formato, não o assunto.
 
 ## Para cada conteúdo
-- **gancho**: uma frase falada nos primeiros 3 segundos, adaptada de um `modelo` do banco (preencha as [VARIÁVEIS]).
+- **gancho**: uma frase falada nos primeiros 3 segundos, que abra uma curiosidade, contrarie o senso comum ou prometa algo concreto.
 - **angulo**: uma frase dizendo o que torna esse conteúdo diferente do que já existe.
 - **roteiro**: texto curto com Gancho → Desenvolvimento (3 a 5 pontos) → CTA. Linhas separadas por `\n`.
 - Escreva em português do Brasil, tom direto e próximo.
@@ -42,7 +41,6 @@ Regras:
 - Não apague nem reescreva entradas existentes, só acrescente (a menos que o pedido diga o contrário).
 - `id` único; `status` sempre `"roteirizado"`; `origem` sempre `"/roteiro"`.
 - Mantenha o array ordenado por `data` e o JSON com 2 espaços de indentação.
-- Se usou um gancho do banco, some 1 ao campo `usos` dele em `src/data/ganchos.json`.
 
 ## Depois de gravar
 1. Rode `npx tsc --noEmit` para garantir que o JSON continua batendo com os tipos.

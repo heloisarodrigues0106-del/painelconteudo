@@ -21,7 +21,6 @@ import { cn, formatDate } from "@/lib/utils";
 import { useCalendario } from "@/hooks/use-calendario";
 import { PlataformaChip } from "@/components/plataforma-chip";
 import { PotencialGancho } from "@/components/potencial-gancho";
-import { ModeloTexto } from "@/components/ganchos/modelo-texto";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -62,12 +61,10 @@ function Secao({ titulo, children, className }: { titulo: string; children: Reac
 
 function Detalhe({
   s,
-  modeloBase,
   noCalendario,
   onAdicionar,
 }: {
   s: Sugestao;
-  modeloBase?: string;
   noCalendario: boolean;
   onAdicionar: () => void;
 }) {
@@ -106,14 +103,6 @@ function Detalhe({
           <p className="bg-brand-soft border-brand-border rounded-lg border p-4 text-lg leading-snug font-semibold">
             “{s.gancho}”
           </p>
-          {modeloBase && (
-            <div className="text-muted-foreground text-xs">
-              <span>Baseado no modelo do seu banco: </span>
-              <span className="text-foreground [&_p]:inline [&_p]:text-xs [&_p]:font-normal">
-                <ModeloTexto modelo={modeloBase} />
-              </span>
-            </div>
-          )}
         </Secao>
 
         <div className="grid gap-4 md:grid-cols-2">
@@ -205,12 +194,9 @@ function Detalhe({
 export function PainelSugestoes({
   dados,
   calendario,
-  modelos,
 }: {
   dados: Sugestoes;
   calendario: EntradaCalendario[];
-  /** id do gancho → modelo, para mostrar em qual modelo do banco a sugestão se baseou */
-  modelos: Record<string, string>;
 }) {
   const { adicionar, tem } = useCalendario(calendario);
   const [filtro, setFiltro] = useState<Filtro>("todas");
@@ -297,7 +283,6 @@ export function PainelSugestoes({
             <Detalhe
               key={selecionada.id}
               s={selecionada}
-              modeloBase={selecionada.ganchoBaseId ? modelos[selecionada.ganchoBaseId] : undefined}
               noCalendario={noCalendario(selecionada)}
               onAdicionar={() => adicionar(paraCalendario(selecionada))}
             />
