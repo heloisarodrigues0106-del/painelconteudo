@@ -7,6 +7,7 @@ import type { Gancho, Noticia, Tendencias } from "@/lib/types";
 import { rascunhoDeModelo } from "@/lib/ganchos";
 import { cn, formatDate } from "@/lib/utils";
 import { usePersistedState } from "@/hooks/use-persisted-state";
+import { PotencialGancho as Potencial } from "@/components/potencial-gancho";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,24 +15,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const SEM_EXTRAS: Gancho[] = [];
-const ROTULO_POTENCIAL: Record<number, string> = { 5: "Altíssimo", 4: "Alto", 3: "Médio", 2: "Baixo", 1: "Muito baixo" };
-
-/** Medidor discreto de 5 segmentos + número + rótulo (nunca só cor). */
-function Potencial({ valor }: { valor: Noticia["potencialGancho"] }) {
-  return (
-    <div className="flex items-center gap-2" aria-label={`Potencial de gancho ${valor} de 5: ${ROTULO_POTENCIAL[valor]}`}>
-      <div className="flex gap-0.5" aria-hidden>
-        {[1, 2, 3, 4, 5].map((i) => (
-          <span key={i} className={cn("h-3 w-1.5 rounded-sm", i <= valor ? "bg-brand" : "bg-muted")} />
-        ))}
-      </div>
-      <span className="text-xs font-medium tabular-nums">
-        {valor}/5 <span className="text-muted-foreground font-normal">· {ROTULO_POTENCIAL[valor]}</span>
-      </span>
-    </div>
-  );
-}
-
 export function PainelTendencias({ dados }: { dados: Tendencias }) {
   const [minimo, setMinimo] = useState("1");
   const [fonte, setFonte] = useState("todas");

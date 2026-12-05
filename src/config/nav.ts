@@ -2,6 +2,7 @@ import {
   BarChart3,
   CalendarDays,
   Flame,
+  Lightbulb,
   Newspaper,
   Send,
   Users,
@@ -15,8 +16,12 @@ export interface NavItem {
   icon: LucideIcon;
 }
 
-/** Ordem do menu = ordem em que as páginas foram pedidas. */
+/**
+ * Ordem do menu: Sugestões primeiro (é a entrega principal da semana),
+ * depois as seis páginas na ordem em que foram pedidas.
+ */
 export const NAV: NavItem[] = [
+  { href: "/sugestoes", titulo: "Sugestões de conteúdo", descricao: "Pautas pesquisadas, já roteirizadas", icon: Lightbulb },
   { href: "/ganchos", titulo: "Banco de ganchos", descricao: "Ganchos virais transcritos e virados modelo", icon: Flame },
   { href: "/metricas", titulo: "Métricas", descricao: "Views, salvamentos, seguidores e o que bombou", icon: BarChart3 },
   { href: "/concorrentes", titulo: "Concorrentes", descricao: "Melhores Reels de quem você acompanha", icon: Users },

@@ -8,6 +8,7 @@ import { adaptarLegenda, gerarLegenda, TONS, type Tom } from "@/lib/legenda";
 import { LISTA_PLATAFORMAS, PLATAFORMAS } from "@/lib/plataformas";
 import { cn, formatDate } from "@/lib/utils";
 import { usePersistedState } from "@/hooks/use-persisted-state";
+import { useCalendario } from "@/hooks/use-calendario";
 import { PlataformaChip } from "@/components/plataforma-chip";
 import { StatusBadge } from "@/components/agendador/status-post";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,8 @@ function formatDataHora(iso: string) {
   return `${formatDate(data, { weekday: "short", day: "2-digit", month: "short" })} · ${hora?.slice(0, 5) ?? ""}`;
 }
 
-export function Agendador({ base, calendario }: { base: PostAgendado[]; calendario: EntradaCalendario[] }) {
+export function Agendador({ base, calendario: calendarioBase }: { base: PostAgendado[]; calendario: EntradaCalendario[] }) {
+  const { entradas: calendario } = useCalendario(calendarioBase);
   const [extras, setExtras] = usePersistedState<PostAgendado[]>("painel:posts-extras", SEM_EXTRAS);
 
   const [titulo, setTitulo] = useState("");

@@ -38,8 +38,8 @@ function Perfil() {
  */
 export type ModoNavegacao = "rotas" | "hash";
 
-/** Página inicial: Métricas (é o que se olha primeiro na semana). */
-export const PAGINA_INICIAL = "metricas";
+/** Página inicial: Sugestões de conteúdo (a entrega da semana). */
+export const PAGINA_INICIAL = "sugestoes";
 
 function Navegacao({ onNavigate, modo }: { onNavigate?: () => void; modo: ModoNavegacao }) {
   const pathname = usePathname();

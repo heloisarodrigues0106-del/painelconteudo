@@ -120,8 +120,8 @@ export interface EntradaCalendario {
   formato: FormatoConteudo;
   plataformas: Plataforma[];
   status: StatusConteudo;
-  /** Quem criou a entrada: "/roteiro" ou "manual" */
-  origem: "/roteiro" | "manual";
+  /** Quem criou a entrada: o comando /roteiro, a tela de Sugestões ou você */
+  origem: "/roteiro" | "sugestões" | "manual";
   roteiro?: string;
 }
 
@@ -151,4 +151,57 @@ export interface Tendencias {
   atualizadoEm: string;
   fontes: Fonte[];
   noticias: Noticia[];
+}
+
+// ---------- Sugestões de conteúdo ----------
+export interface CenaRoteiro {
+  /** "0–3s" num vídeo, "Slide 1" num carrossel */
+  marcador: string;
+  /** O que você fala (ou o texto principal do slide) */
+  fala: string;
+  /** O que aparece na tela: texto, print, b-roll, gesto */
+  naTela: string;
+}
+
+export interface FonteSugestao {
+  titulo: string;
+  veiculo: string;
+  url: string;
+  /** Data da publicação na fonte (ISO), quando confirmada */
+  data?: string;
+}
+
+export interface Sugestao {
+  id: string;
+  titulo: string;
+  /** A notícia/fato em 1–2 frases, como saiu nas fontes */
+  pauta: string;
+  /** Por que publicar agora (prazo de validade da pauta) */
+  porQueAgora: string;
+  potencialGancho: 1 | 2 | 3 | 4 | 5;
+  formato: FormatoConteudo;
+  plataformas: Plataforma[];
+  dataSugerida: string;
+  duracao: string;
+  gancho: string;
+  angulo: string;
+  roteiro: CenaRoteiro[];
+  cta: string;
+  legenda: string;
+  /** O que NÃO afirmar no vídeo: limites das fontes, coisas não confirmadas */
+  cuidados: string[];
+  fontes: FonteSugestao[];
+  tags: string[];
+  /** id do modelo do Banco de ganchos usado como base, se houver */
+  ganchoBaseId?: string;
+}
+
+export interface Sugestoes {
+  /** Quando a pesquisa foi feita (ISO) */
+  pesquisadoEm: string;
+  /** Período de notícias coberto pela pesquisa */
+  periodo: { inicio: string; fim: string };
+  /** Como a pesquisa foi feita, em uma frase (aparece na tela) */
+  metodo: string;
+  sugestoes: Sugestao[];
 }

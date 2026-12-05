@@ -2,10 +2,11 @@
 
 # Painel de Conteúdo — guia do projeto
 
-Painel para o negócio de uma criadora de conteúdo (nicho: IA e produtividade), com seis páginas:
+Painel para o negócio de uma criadora de conteúdo (nicho: IA e produtividade), com sete páginas:
 
 | Rota | Página | O que faz |
 |---|---|---|
+| `/sugestoes` | Sugestões de conteúdo | Pautas **pesquisadas de verdade** (fontes conferidas), cada uma com gancho, roteiro cena a cena, legenda, cuidados e fontes; botão manda para o calendário |
 | `/ganchos` | Banco de ganchos | Ganchos virais salvos, com a transcrição original e um **modelo** reutilizável com `[VARIÁVEIS]` |
 | `/metricas` | Métricas | Views, salvamentos e novos seguidores da semana vs. anterior; Reels que **bombaram** |
 | `/concorrentes` | Concorrentes | Melhores Reels dos criadores acompanhados, coletados toda semana, ordenados por **fator outlier** |
@@ -13,7 +14,7 @@ Painel para o negócio de uma criadora de conteúdo (nicho: IA e produtividade),
 | `/calendario` | Calendário de conteúdo | Grade mensal + lista, preenchida pelo comando **`/roteiro`**, com gancho e ângulo |
 | `/tendencias` | Tendências | Notícias de IA de **12 fontes**, marcadas pelo potencial de gancho (1 a 5) |
 
-`/` redireciona para `/metricas`. A rota extra `/artefato` junta as seis páginas num documento só, para publicar no app do Claude (ver "Versão publicada no app do Claude").
+`/` redireciona para `/sugestoes` (a entrega da semana; antes era `/metricas`). A rota extra `/artefato` junta todas as páginas num documento só, para publicar no app do Claude (ver "Versão publicada no app do Claude").
 
 ## Comandos
 
@@ -60,14 +61,15 @@ src/
   config/
     site.ts               # ★ @ do perfil, nome e COR DE DESTAQUE
     nav.ts                # itens do menu lateral
-  data/*.json             # dados de cada página (hoje: dados de exemplo)
-  hooks/use-persisted-state.ts, use-hash.ts
+  data/*.json             # dados de cada página (sugestoes.json é pesquisa real; o resto, exemplo)
+  hooks/use-persisted-state.ts, use-hash.ts, use-calendario.ts
   lib/
     types.ts              # ★ tipos de TODOS os dados (contrato dos JSON)
     data.ts               # getters que as páginas usam para ler dados
-    metricas.ts, ganchos.ts, legenda.ts, calendario.ts, plataformas.ts  # regras de negócio puras
+    metricas.ts, ganchos.ts, legenda.ts, calendario.ts, plataformas.ts, sugestoes.ts  # regras de negócio puras
     utils.ts              # cn(), formatação pt-BR de números e datas
 .claude/commands/roteiro.md  # o comando /roteiro que preenche o calendário
+.claude/commands/sugestoes.md  # o comando /sugestoes que refaz a pesquisa e as sugestões
 scripts/artefato.mjs         # monta artefato-dist/ (npm run artefato)
 ```
 
@@ -111,6 +113,7 @@ Trocar só esse arquivo muda o painel inteiro: o layout raiz injeta `--brand` e 
 4. **O que a usuária cria pela interface fica no `localStorage`** (hook `usePersistedState`, com `useSyncExternalStore`):
    - `painel:ganchos-extras` — ganchos salvos pelo diálogo, pela página de Concorrentes ou de Tendências (os três escrevem na mesma chave, então aparecem juntos no Banco de ganchos).
    - `painel:posts-extras` — posts agendados pelo Agendador.
+   - `painel:calendario-extras` — sugestões que você mandou para o calendário. O hook `useCalendario` junta essas entradas com as do JSON; Calendário e Agendador usam o hook, então a sugestão aparece nos dois.
    - Só os **acréscimos** vão para o `localStorage`; os dados-base continuam vindo do JSON. Assim um cache velho no navegador nunca esconde o que o `/roteiro` ou uma coleta escreveu.
 5. **Nada de `new Date()` na renderização.** O Next 16 recusa valores instáveis no prerender. Por isso: o mês inicial do calendário vem dos dados (próximo conteúdo não publicado); "hoje" só é calculado no navegador (`useSyncExternalStore` com snapshot `null` no servidor); o horário padrão do agendador é calculado no clique.
 6. **shadcn/ui escrito à mão.** A CLI do shadcn precisa de `ui.shadcn.com`, que estava bloqueado na rede do ambiente em que o projeto foi criado. Os arquivos de `src/components/ui/` reproduzem o código-fonte oficial (estilo new-york, Radix) e o `components.json` está configurado, então `npx shadcn@latest add <componente>` funciona normalmente onde houver acesso. Componentes atuais: badge, button, card, dialog, input, label, progress, select, separator, sheet, switch, table, tabs, textarea. (`badge` tem uma variante extra, `brand`.)
@@ -139,6 +142,16 @@ Para atualizar o artefato depois de mudar o painel: `npm run artefato` e publica
 - **Legenda gerada sozinha** (`lib/legenda.ts`): gerador **local e determinístico**, sem IA, sem custo: gancho → corpo pelo ângulo → CTA pelo tom (direto/divertido/educativo) → hashtags por palavra-chave. Ao puxar um conteúdo do calendário, a legenda é gerada automaticamente. `adaptarLegenda()` respeita o limite de caracteres e de hashtags de cada plataforma (YouTube Shorts usa só a 1ª linha).
 - **Um clique, várias plataformas:** o Agendador cria **um** post com a lista de plataformas marcadas.
 
+## Sugestões de conteúdo (pesquisa real)
+
+- **Dados reais, não de exemplo.** `src/data/sugestoes.json` vem de pesquisa na web (primeira rodada: 05/12/2026, notícias de 05/11 a 05/12). Regra: cada pauta confirmada em fonte oficial ou veículo grande; o que só aparecia em agregador foi descartado.
+- **Cada sugestão traz `cuidados`:** o que não afirmar no vídeo (não confirmado, só EUA, número de terceiros). Aparece em destaque amarelo antes das fontes, para a checagem acontecer antes de gravar.
+- **Valores pessoais ficam em branco** (`R$ ___`): o roteiro nunca inventa resultado da criadora.
+- **`ganchoBaseId`** liga a sugestão ao modelo do Banco de ganchos usado; a tela mostra o modelo.
+- **Datas sugeridas** evitam dias já ocupados no calendário e põem primeiro as pautas que envelhecem rápido (`porQueAgora` diz até quando valem).
+- **Tela mestre-detalhe:** lista por data à esquerda e o roteiro completo à direita (no celular, empilhado e com rolagem automática até o detalhe). Ações: adicionar ao calendário (vira entrada `origem: "sugestões"`, `status: "roteirizado"`, com o roteiro em texto), copiar roteiro, copiar legenda.
+- **Atualizar:** rode `/sugestoes` no Claude Code (`.claude/commands/sugestoes.md`), que repete a pesquisa com as mesmas regras e regrava o JSON. Para virar rotina semanal, dá para agendar esse comando.
+
 ## O comando `/roteiro`
 
 Fica em `.claude/commands/roteiro.md`. Ele lê o calendário, o banco de ganchos, as tendências e as métricas, escreve roteiros e **acrescenta** entradas em `src/data/calendario.json` com `origem: "/roteiro"` e `status: "roteirizado"`, somando 1 aos `usos` dos ganchos usados. O calendário mostra quantas entradas vieram do `/roteiro` e marca cada uma com um selo.
@@ -147,7 +160,7 @@ Ao editar qualquer JSON, siga `src/lib/types.ts` e rode `npx tsc --noEmit`.
 
 ## Dados de exemplo e integrações futuras
 
-Todos os números, criadores (`@lia.automatiza` etc.) e manchetes são **fictícios**, e a barra lateral mostra um selo "Dados de exemplo". As 12 fontes de Tendências são veículos reais de IA/tecnologia, mas as manchetes e resumos são inventados e os links apontam só para a página principal de cada fonte. Remova o selo (`Rodape` em `sidebar.tsx`) quando os dados forem reais.
+Fora a página de Sugestões, todos os números, criadores (`@lia.automatiza` etc.) e manchetes são **fictícios**, e a barra lateral mostra um selo "Dados de exemplo". As 12 fontes de Tendências são veículos reais de IA/tecnologia, mas as manchetes e resumos são inventados e os links apontam só para a página principal de cada fonte. Remova o selo (`Rodape` em `sidebar.tsx`) quando os dados forem reais.
 
 Integrações pendentes, e onde cada uma entra:
 

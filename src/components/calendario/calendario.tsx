@@ -14,6 +14,7 @@ import {
   ROTULO_FORMATO,
 } from "@/lib/calendario";
 import { cn, formatDate } from "@/lib/utils";
+import { useCalendario } from "@/hooks/use-calendario";
 import { PlataformaChip } from "@/components/plataforma-chip";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -57,9 +58,9 @@ function Detalhe({ entrada, onClose }: { entrada: EntradaCalendario | null; onCl
                 {entrada.plataformas.map((p) => (
                   <PlataformaChip key={p} plataforma={p} comNome />
                 ))}
-                {entrada.origem === "/roteiro" && (
+                {entrada.origem !== "manual" && (
                   <Badge variant="brand" className="ml-auto">
-                    <Sparkles /> /roteiro
+                    <Sparkles /> {entrada.origem === "/roteiro" ? "/roteiro" : "Sugestões"}
                   </Badge>
                 )}
               </div>
@@ -85,7 +86,8 @@ function Detalhe({ entrada, onClose }: { entrada: EntradaCalendario | null; onCl
   );
 }
 
-export function Calendario({ entradas }: { entradas: EntradaCalendario[] }) {
+export function Calendario({ entradas: base }: { entradas: EntradaCalendario[] }) {
+  const { entradas } = useCalendario(base);
   const ordenadas = useMemo(() => [...entradas].sort((a, b) => a.data.localeCompare(b.data)), [entradas]);
 
   // Mês inicial: o do próximo conteúdo ainda não publicado (determinístico, sem depender do relógio no servidor)
