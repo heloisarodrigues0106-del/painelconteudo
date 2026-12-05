@@ -21,7 +21,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const DIAS_SEMANA = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
-const COR_ANTERIOR = "oklch(0.6 0 0)";
+// Cinza-azulado neutro (5,3:1 sobre o cartão marinho); a diferença para "esta semana" também vem do tracejado
+const COR_ANTERIOR = "oklch(0.66 0.02 255)";
 
 interface Ponto {
   dia: string;

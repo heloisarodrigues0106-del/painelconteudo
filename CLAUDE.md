@@ -75,18 +75,18 @@ scripts/artefato.mjs         # monta artefato-dist/ (npm run artefato)
 
 ## Personalização (placeholders)
 
-O pedido original veio com `[SUA COR]` e `[SEU @]` sem preencher. Decisão: usar valores provisórios **centralizados em um único arquivo**, `src/config/site.ts`:
+O pedido original veio com `[SUA COR]` e `[SEU @]` sem preencher. A cor foi definida depois (**tons de azul marinho**); o @ e o nome continuam provisórios. Tudo fica **centralizado em um único arquivo**, `src/config/site.ts`:
 
 - `handle: "@seuarroba"` → aparece no topo da barra lateral (e a inicial vira o avatar).
 - `displayName: "Seu Nome"`.
-- `accent: "#ff4f8b"` (rosa vibrante) → cor de destaque provisória.
-- `accentForeground: "#160a0f"` → texto sobre a cor de destaque. Para cores claras/vibrantes use quase-preto; para cores escuras use branco. Mantenha contraste ≥ 4.5:1.
+- `accent: "#5b9bff"` (azul claro) → cor de destaque. Contraste 6,6:1 sobre o fundo e 6:1 sobre os cartões. (Até a troca para marinho era um rosa provisório, `#ff4f8b`.)
+- `accentForeground: "#0a1530"` (marinho quase preto) → texto sobre a cor de destaque (6,5:1). Para cores claras/vibrantes use quase-preto; para cores escuras use branco. Mantenha contraste ≥ 4.5:1.
 
 Trocar só esse arquivo muda o painel inteiro: o layout raiz injeta `--brand` e `--brand-foreground` como variáveis CSS no `<html>`, e todo o resto deriva delas.
 
 ## Decisões de design
 
-1. **Só modo escuro, sem alternador.** Foi o pedido; `<html class="dark">` fixo e `color-scheme: dark`. Os tokens estão direto em `:root` (não há tema claro para manter). Paleta base: cinzas neutros do shadcn (base color `neutral`) em `oklch`.
+1. **Só modo escuro, sem alternador.** Foi o pedido; `<html class="dark">` fixo e `color-scheme: dark`. Os tokens estão direto em `:root` (não há tema claro para manter). Paleta base: **azul marinho** (matiz 262 em `oklch`), pedido da usuária. As superfícies sobem de claridade em degraus: barra lateral `0.18` → fundo `0.2` → cartão `0.24` → popover `0.27` → campos/abas (`--muted`, `--secondary`, `--accent`) `0.31`. Texto em branco levemente azulado (`0.97 0.01 255`, 16,7:1 sobre o fundo) e texto secundário em `0.76 0.035 255` (≥ 7:1 sobre o cartão); bordas e campos usam azul claro translúcido em vez de branco. **Por que o destaque não é marinho:** marinho sobre fundo marinho some (contraste < 2:1); o destaque é um azul claro da mesma família, que se lê sobre todas as superfícies. Verde, vermelho e amarelo de status continuam os mesmos e passam de 4,5:1 sobre o marinho.
 2. **Uma cor de destaque, derivada por `color-mix`.** Tokens em `globals.css`:
    - `--brand` / `bg-brand`, `text-brand` — a cor pura (item ativo, botões primários, linha do gráfico, foco).
    - `--brand-soft` / `bg-brand-soft` — 14% da cor, para fundos de destaque.
@@ -97,7 +97,7 @@ Trocar só esse arquivo muda o painel inteiro: o layout raiz injeta `--brand` e 
 4. **Barra lateral própria em vez do bloco `sidebar` do shadcn.** O bloco oficial é grande (provider, cookies, atalhos) para seis links. A nossa (`components/layout/sidebar.tsx`) tem: perfil com o @ no topo, navegação com item ativo marcado por barra na cor da marca + `aria-current`, e no celular vira um `Sheet` aberto por um botão no topo.
 5. **Gráficos** (página de Métricas), seguindo boas práticas de dataviz:
    - Uma métrica por vez (abas Views / Salvamentos / Novos seguidores) — **nunca dois eixos Y**.
-   - "Esta semana" na cor da marca (linha 2px + área suave); "semana anterior" em cinza tracejado. A diferença não depende só da cor (tracejado) e há legenda visível.
+   - "Esta semana" na cor da marca (linha 2px + área suave); "semana anterior" em cinza-azulado tracejado. A diferença não depende só da cor (tracejado) e há legenda visível.
    - Grade e eixos discretos, números em pt-BR compacto ("120 mil"), tooltip com os dois valores e as datas.
    - Os indicadores do topo são cartões de número (não gráficos), com variação % e ícone de seta.
    - Calendário: as etapas do funil (ideia → publicado) usam uma **rampa de uma só cor** (a da marca, de 12% a 100%), porque são ordenadas; o nome da etapa sempre aparece junto.

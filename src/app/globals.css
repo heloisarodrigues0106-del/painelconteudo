@@ -4,32 +4,34 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Tema: só modo escuro (decisão documentada no CLAUDE.md).
+ * Tema: só modo escuro, em tons de azul marinho (decisão documentada no CLAUDE.md).
  * A cor de destaque vem de src/config/site.ts e é injetada como --brand
  * no <html> pelo layout raiz. Aqui fica só o fallback.
  */
 :root {
-  --brand: #ff4f8b;
-  --brand-foreground: #160a0f;
+  --brand: #5b9bff;
+  --brand-foreground: #0a1530;
 
   --radius: 0.75rem;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.185 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  /* Superfícies em azul marinho (matiz 262), do mais escuro (barra lateral)
+     ao mais claro (campos/abas). Contraste do texto ≥ 7:1 em todas. */
+  --background: oklch(0.2 0.05 262);
+  --foreground: oklch(0.97 0.01 255);
+  --card: oklch(0.24 0.055 262);
+  --card-foreground: oklch(0.97 0.01 255);
+  --popover: oklch(0.27 0.058 262);
+  --popover-foreground: oklch(0.97 0.01 255);
   --primary: var(--brand);
   --primary-foreground: var(--brand-foreground);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.31 0.055 262);
+  --secondary-foreground: oklch(0.97 0.01 255);
+  --muted: oklch(0.31 0.055 262);
+  --muted-foreground: oklch(0.76 0.035 255);
+  --accent: oklch(0.31 0.055 262);
+  --accent-foreground: oklch(0.97 0.01 255);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: oklch(0.8 0.06 255 / 14%);
+  --input: oklch(0.8 0.06 255 / 18%);
   --ring: var(--brand);
 
   /* Tons derivados da marca (fundos suaves, bordas de destaque) */
@@ -40,9 +42,9 @@
   --success: oklch(0.72 0.17 152);
   --warning: oklch(0.8 0.15 80);
 
-  --sidebar: oklch(0.165 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar: oklch(0.18 0.05 262);
+  --sidebar-foreground: oklch(0.97 0.01 255);
+  --sidebar-border: oklch(0.8 0.06 255 / 10%);
 }
 
 @theme inline {

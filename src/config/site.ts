@@ -11,8 +11,8 @@ export const siteConfig = {
   name: "Painel de Conteúdo",
   handle: "@seuarroba", // TODO: troque pelo seu @
   displayName: "Seu Nome", // TODO: troque pelo seu nome
-  accent: "#ff4f8b", // TODO: troque pela sua cor (hex)
-  accentForeground: "#160a0f",
+  accent: "#5b9bff", // azul claro: contraste 6:1 sobre o fundo marinho
+  accentForeground: "#0a1530", // texto marinho sobre o azul (6,5:1)
   locale: "pt-BR",
   timeZone: "America/Sao_Paulo",
 } as const;
