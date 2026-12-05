@@ -149,7 +149,8 @@ Para atualizar o artefato depois de mudar o painel: `npm run artefato` e publica
 - **Valores pessoais ficam em branco** (`R$ ___`): o roteiro nunca inventa resultado da criadora.
 - **Datas sugeridas** evitam dias já ocupados no calendário e põem primeiro as pautas que envelhecem rápido (`porQueAgora` diz até quando valem).
 - **Tela mestre-detalhe:** lista por data à esquerda e o roteiro completo à direita (no celular, empilhado e com rolagem automática até o detalhe). Ações: adicionar ao calendário (vira entrada `origem: "sugestões"`, `status: "roteirizado"`, com o roteiro em texto), copiar roteiro, copiar legenda.
-- **Atualizar:** rode `/sugestoes` no Claude Code (`.claude/commands/sugestoes.md`), que repete a pesquisa com as mesmas regras e regrava o JSON. Para virar rotina semanal, dá para agendar esse comando.
+- **Atualizar:** rode `/sugestoes` no Claude Code (`.claude/commands/sugestoes.md`), que repete a pesquisa com as mesmas regras e regrava o JSON.
+- **Rotina semanal (agendada em 05/12/2026, a pedido):** tarefa agendada "Pautas semanais do painel", toda **segunda às 6h34 (horário de Brasília)**. Abre uma sessão nova que segue o `/sugestoes`, evita repetir pautas das rodadas anteriores (pelo histórico do git), atualiza Tendências, roda tsc/lint/build, gera e republica o artefato e faz commit/push neste branch. A tarefa foi criada sem conectores: se a sessão agendada não tiver as ferramentas de artefato, a pesquisa e o commit acontecem, mas a republicação fica para ser feita à mão (ou recrie a tarefa pela tela de rotinas do claude.ai com o conector de artefatos).
 
 ## O comando `/roteiro`
 
