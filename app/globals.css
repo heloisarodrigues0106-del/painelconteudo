@@ -1,0 +1,20 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+/* Tokens do design system Helo Rodrigues (versão escura). border e muted são derivados, não vêm do README. */
+:root{
+  --background:348 20% 10%;          /* surface #1e1416 */
+  --card:349 24% 13%;                /* surface-warm #2a1a1d */
+  --foreground:30 47% 93%;           /* ink #f6eee6 */
+  --text:27 29% 88%;                 /* text #e9dfd7 */
+  --muted-foreground:12 12% 68%;     /* muted #b8a8a4 */
+  --muted:349 20% 17%;
+  --border:349 15% 23%;
+  --primary:349 49% 32%;             /* wine #7a2a39 */
+  --primary-foreground:30 47% 93%;
+  --rose:346 40% 84%;                /* rose #e6c4cc */
+  --accent-serif:351 32% 75%;        /* #d4abb1 */
+}
+@layer base{
+  body{background-color:hsl(var(--background));color:hsl(var(--text));@apply font-sans antialiased}
+  h1,h2,h3{font-family:var(--font-display),sans-serif;font-weight:800;letter-spacing:-0.045em;text-transform:lowercase;color:hsl(var(--foreground))}
+  :focus-visible{outline:2px solid hsl(var(--rose));outline-offset:2px}
+}
